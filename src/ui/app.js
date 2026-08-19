@@ -1,0 +1,392 @@
+import { setLanguage, getLanguage, t } from '../i18n/i18n.js';
+import { runTriage } from '../logic/runTriage.js';
+import { checkGeneralDangerSigns } from '../logic/checkGeneralDangerSigns.js';
+import { classifyAge } from '../logic/classifyAge.js';
+import imciThresholds from '../data/imci_thresholds.json' with { type: 'json' };
+
+const State = {
+  DISCLAIMER: 'disclaimer',
+  LANDING: 'landing',
+  DANGER_SIGNS: 'danger_signs',
+  DIARRHOEA: 'diarrhoea',
+  BREATHING: 'breathing',
+  RESULT: 'result'
+};
+
+let currentState = State.DISCLAIMER;
+let sessionData = {
+  ageInMonths: null,
+  module: null,
+  answers: {},
+  dangerSignsQueue: [],
+  moduleQueue: [],
+  currentQuestionIndex: 0
+};
+
+// Elements
+const mainContent = document.getElementById('main_content');
+const btnLangEn = document.getElementById('btn_lang_en');
+const btnLangSw = document.getElementById('btn_lang_sw');
+const uiAppTitle = document.getElementById('ui_app_title');
+
+function init() {
+  btnLangEn.addEventListener('click', () => switchLanguage('en'));
+  btnLangSw.addEventListener('click', () => switchLanguage('sw'));
+  
+  // Check disclaimer local storage
+  const disclaimerAccepted = localStorage.getItem('linda_disclaimer_accepted');
+  if (disclaimerAccepted) {
+    currentState = State.LANDING;
+  }
+  
+  render();
+}
+
+function switchLanguage(lang) {
+  setLanguage(lang);
+  btnLangEn.classList.toggle('active', lang === 'en');
+  btnLangSw.classList.toggle('active', lang === 'sw');
+  uiAppTitle.textContent = t('app_title');
+  render();
+}
+
+function render() {
+  mainContent.innerHTML = '';
+  switch (currentState) {
+    case State.DISCLAIMER:
+      renderDisclaimer();
+      break;
+    case State.LANDING:
+      renderLanding();
+      break;
+    case State.DANGER_SIGNS:
+      renderQuestionFlow(sessionData.dangerSignsQueue, handleDangerSignAnswer);
+      break;
+    case State.DIARRHOEA:
+      renderQuestionFlow(sessionData.moduleQueue, handleModuleAnswer);
+      break;
+    case State.BREATHING:
+      renderQuestionFlow(sessionData.moduleQueue, handleModuleAnswer);
+      break;
+    case State.RESULT:
+      renderResult();
+      break;
+  }
+}
+
+function renderDisclaimer() {
+  const tpl = document.getElementById('tpl_disclaimer').content.cloneNode(true);
+  tpl.getElementById('ui_disclaimer_title').textContent = t('disclaimer_title');
+  tpl.getElementById('ui_disclaimer_text').textContent = t('disclaimer_text');
+  
+  const btnAccept = tpl.getElementById('btn_accept_disclaimer');
+  btnAccept.textContent = t('disclaimer_button');
+  btnAccept.addEventListener('click', () => {
+    localStorage.setItem('linda_disclaimer_accepted', 'true');
+    currentState = State.LANDING;
+    render();
+  });
+  
+  mainContent.appendChild(tpl);
+}
+
+function renderLanding() {
+  const tpl = document.getElementById('tpl_landing').content.cloneNode(true);
+  tpl.getElementById('ui_age_input_title').textContent = t('age_input_title');
+  tpl.getElementById('ui_module_selection_title').textContent = t('module_selection_title');
+  
+  const inputAge = tpl.getElementById('input_age');
+  inputAge.placeholder = t('age_input_placeholder');
+  
+  const btnDiarrhoea = tpl.getElementById('btn_module_diarrhoea');
+  btnDiarrhoea.textContent = t('module_diarrhoea');
+  const btnBreathing = tpl.getElementById('btn_module_breathing');
+  btnBreathing.textContent = t('module_breathing');
+  
+  btnDiarrhoea.addEventListener('click', () => {
+    sessionData.module = 'diarrhoea';
+    btnDiarrhoea.setAttribute('aria-pressed', 'true');
+    btnBreathing.setAttribute('aria-pressed', 'false');
+  });
+  
+  btnBreathing.addEventListener('click', () => {
+    sessionData.module = 'breathing';
+    btnBreathing.setAttribute('aria-pressed', 'true');
+    btnDiarrhoea.setAttribute('aria-pressed', 'false');
+  });
+  
+  const btnStart = tpl.getElementById('btn_start_triage');
+  btnStart.textContent = t('btn_next');
+  btnStart.addEventListener('click', () => {
+    const ageVal = parseFloat(inputAge.value);
+    const errorSpan = document.getElementById('age_error');
+    errorSpan.style.display = 'none';
+    
+    const ageCheck = classifyAge(ageVal);
+    if (!ageCheck.valid) {
+      errorSpan.textContent = t(ageCheck.reason === 'age_out_of_range_over_59' ? 'age_error_over_59' : 'age_error_invalid');
+      errorSpan.style.display = 'block';
+      return;
+    }
+    
+    if (!sessionData.module) {
+      errorSpan.textContent = "Please select a symptom module.";
+      errorSpan.style.display = 'block';
+      return;
+    }
+    
+    sessionData.ageInMonths = ageVal;
+    sessionData.answers = {};
+    sessionData.currentQuestionIndex = 0;
+    
+    // Prepare queues
+    const ageBand = ageCheck.ageBand;
+    const generalSigns = ageBand === 'young_infant' 
+      ? imciThresholds.general_danger_signs.young_infant 
+      : imciThresholds.general_danger_signs.older_child;
+    
+    sessionData.dangerSignsQueue = generalSigns.map(s => ({ id: s.id, type: 'yes_no' }));
+    
+    if (sessionData.module === 'diarrhoea') {
+      sessionData.moduleQueue = [
+        { id: 'duration_days', type: 'number' },
+        { id: 'blood_in_stool', type: 'yes_no' },
+        { id: 'lethargic_or_unconscious', type: 'yes_no' },
+        { id: 'restless_or_irritable', type: 'yes_no' },
+        { id: 'sunken_eyes', type: 'yes_no' },
+        { id: 'drinks_poorly_or_unable', type: 'yes_no' },
+        { id: 'drinks_eagerly_thirsty', type: 'yes_no' },
+        { id: 'skin_pinch_very_slow', type: 'yes_no' },
+        { id: 'skin_pinch_slow', type: 'yes_no' }
+      ];
+    } else {
+      sessionData.moduleQueue = [
+        { id: 'respiratoryRate', type: 'counter' },
+        { id: 'chest_indrawing', type: 'yes_no' },
+        { id: 'stridor_calm', type: 'yes_no' }
+      ];
+    }
+    
+    currentState = State.DANGER_SIGNS;
+    render();
+  });
+  
+  mainContent.appendChild(tpl);
+}
+
+function renderQuestionFlow(queue, answerHandler) {
+  if (sessionData.currentQuestionIndex >= queue.length) {
+    // Finished this queue
+    if (currentState === State.DANGER_SIGNS) {
+      // Check if we short circuit to RED
+      const ageCheck = classifyAge(sessionData.ageInMonths);
+      const dangerCheck = checkGeneralDangerSigns(ageCheck.ageBand, sessionData.answers);
+      if (dangerCheck.hasDangerSigns) {
+        currentState = State.RESULT;
+      } else {
+        sessionData.currentQuestionIndex = 0;
+        currentState = sessionData.module === 'diarrhoea' ? State.DIARRHOEA : State.BREATHING;
+      }
+      render();
+      return;
+    } else {
+      currentState = State.RESULT;
+      render();
+      return;
+    }
+  }
+  
+  const q = queue[sessionData.currentQuestionIndex];
+  const tpl = document.getElementById('tpl_question').content.cloneNode(true);
+  
+  tpl.getElementById('ui_question_text').textContent = t(`q_${q.id}`);
+  
+  const optionsYesNo = tpl.getElementById('options_yes_no');
+  const optionsNumber = tpl.getElementById('options_number');
+  const optionsCounter = tpl.getElementById('options_counter');
+  
+  if (q.type === 'yes_no') {
+    optionsYesNo.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const val = e.target.dataset.value === 'true';
+        answerHandler(q.id, val);
+      });
+    });
+  } else if (q.type === 'number') {
+    optionsYesNo.style.display = 'none';
+    optionsNumber.style.display = 'block';
+    
+    const input = tpl.getElementById('input_number_ans');
+    const btnNext = tpl.getElementById('btn_number_next');
+    btnNext.textContent = t('btn_next');
+    btnNext.addEventListener('click', () => {
+      if (input.value) {
+        answerHandler(q.id, parseFloat(input.value));
+      }
+    });
+  } else if (q.type === 'counter') {
+    optionsYesNo.style.display = 'none';
+    optionsCounter.style.display = 'block';
+    
+    const btnStartTimer = tpl.getElementById('btn_start_timer');
+    const timerSpan = tpl.getElementById('timer_seconds');
+    const inputCount = tpl.getElementById('input_breath_count');
+    const btnNext = tpl.getElementById('btn_counter_next');
+    
+    btnStartTimer.textContent = t('timer_start');
+    btnNext.textContent = t('btn_next');
+    
+    let timerInterval;
+    btnStartTimer.addEventListener('click', () => {
+      btnStartTimer.disabled = true;
+      btnStartTimer.textContent = t('timer_counting');
+      let secs = 60;
+      timerSpan.textContent = secs;
+      timerInterval = setInterval(() => {
+        secs--;
+        timerSpan.textContent = secs;
+        if (secs <= 0) {
+          clearInterval(timerInterval);
+          btnStartTimer.textContent = t('timer_start');
+          btnStartTimer.disabled = false;
+        }
+      }, 1000);
+    });
+    
+    btnNext.addEventListener('click', () => {
+      if (timerInterval) clearInterval(timerInterval);
+      if (inputCount.value) {
+        answerHandler(q.id, parseInt(inputCount.value, 10));
+      }
+    });
+  }
+  
+  const btnBack = tpl.getElementById('btn_back');
+  btnBack.textContent = t('btn_change_answer');
+  btnBack.style.display = sessionData.currentQuestionIndex > 0 ? 'inline-block' : 'none';
+  btnBack.addEventListener('click', () => {
+    sessionData.currentQuestionIndex--;
+    render();
+  });
+  
+  mainContent.appendChild(tpl);
+}
+
+function handleDangerSignAnswer(id, val) {
+  sessionData.answers[id] = val;
+  sessionData.currentQuestionIndex++;
+  render();
+}
+
+function handleModuleAnswer(id, val) {
+  sessionData.answers[id] = val;
+  sessionData.currentQuestionIndex++;
+  render();
+}
+
+function renderResult() {
+  const tpl = document.getElementById('tpl_result').content.cloneNode(true);
+  
+  const triageResult = runTriage(sessionData.module, sessionData.ageInMonths, sessionData.answers);
+  
+  const banner = tpl.getElementById('result_banner');
+  const icon = tpl.getElementById('result_icon');
+  const title = tpl.getElementById('ui_result_title');
+  const desc = tpl.getElementById('ui_result_desc');
+  const action = tpl.getElementById('ui_result_action');
+  
+  banner.classList.add(triageResult.tier); // RED, YELLOW, GREEN
+  
+  if (triageResult.tier === 'RED') {
+    icon.textContent = '🚨';
+    title.textContent = t('result_red_title');
+    desc.textContent = t('result_red_desc');
+    action.textContent = t('result_red_action');
+  } else if (triageResult.tier === 'YELLOW') {
+    icon.textContent = '⚠️';
+    title.textContent = t('result_yellow_title');
+    desc.textContent = t('result_yellow_desc');
+    action.textContent = t('result_yellow_action');
+  } else if (triageResult.tier === 'GREEN') {
+    icon.textContent = '🏠';
+    title.textContent = t('result_green_title');
+    desc.textContent = t('result_green_desc');
+    action.textContent = t('result_green_action');
+  }
+  
+  // Render reasons
+  const reasonsContainer = tpl.getElementById('reasons_container');
+  triageResult.reasons.forEach(r => {
+    const p = document.createElement('p');
+    p.textContent = `• ${t(`reason_${r}`)}`;
+    reasonsContainer.appendChild(p);
+  });
+  
+  // Render dosing if present (only on GREEN)
+  if (triageResult.dosing) {
+    const dosingContainer = tpl.getElementById('dosing_container');
+    dosingContainer.style.display = 'block';
+    
+    // Zinc
+    if (triageResult.dosing.zinc) {
+      const zCard = document.createElement('div');
+      zCard.className = 'dosing-card';
+      const zTitle = document.createElement('h4');
+      zTitle.textContent = t('dosing_zinc_title');
+      const zText = document.createElement('p');
+      zText.textContent = t('dosing_zinc_instruction', {
+        dose: triageResult.dosing.zinc.dose_mg_per_day,
+        duration: triageResult.dosing.zinc.duration_days
+      });
+      zCard.appendChild(zTitle);
+      zCard.appendChild(zText);
+      dosingContainer.appendChild(zCard);
+    }
+    
+    // ORS
+    if (triageResult.dosing.ors) {
+      const oCard = document.createElement('div');
+      oCard.className = 'dosing-card';
+      const oTitle = document.createElement('h4');
+      oTitle.textContent = t('dosing_ors_title');
+      const oText = document.createElement('p');
+      
+      if (triageResult.dosing.ors.guidance === 'continue_breastfeeding_primary') {
+        oText.textContent = t('dosing_ors_under_6m_caution');
+      } else {
+        oText.textContent = t('dosing_ors_instruction', {
+          min: triageResult.dosing.ors.min_ml_per_stool,
+          max: triageResult.dosing.ors.max_ml_per_stool
+        });
+      }
+      oCard.appendChild(oTitle);
+      oCard.appendChild(oText);
+      dosingContainer.appendChild(oCard);
+    }
+    
+    // Feeding
+    if (triageResult.dosing.feeding) {
+      const fCard = document.createElement('div');
+      fCard.className = 'dosing-card';
+      const fTitle = document.createElement('h4');
+      fTitle.textContent = t('feeding_always_title');
+      const fText = document.createElement('p');
+      fText.textContent = t('feeding_always_instruction');
+      fCard.appendChild(fTitle);
+      fCard.appendChild(fText);
+      dosingContainer.appendChild(fCard);
+    }
+  }
+  
+  const btnRestart = tpl.getElementById('btn_restart');
+  btnRestart.textContent = t('btn_start_over');
+  btnRestart.addEventListener('click', () => {
+    currentState = State.LANDING;
+    render();
+  });
+  
+  mainContent.appendChild(tpl);
+}
+
+// Start
+init();

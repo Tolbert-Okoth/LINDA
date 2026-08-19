@@ -60,19 +60,20 @@ it came from in a code comment.
       don't hide safety information behind a wall either — keep it one screen, not a EULA wall.
 
 ## Phase 3 — UI flow
-- [ ] Landing screen: pick condition (diarrhoea / cough-breathing), enter child's age in months.
-- [ ] Diarrhoea flow: sequential yes/no + simple inputs (mirrors `02_DATA_SOURCES.md` §Diarrhoea question
+- [x] Landing screen: pick condition (diarrhoea / cough-breathing), enter child's age in months.
+- [x] Diarrhoea flow: sequential yes/no + simple inputs (mirrors `02_DATA_SOURCES.md` §Diarrhoea question
       order). One question per screen on mobile widths — do not cram multi-question forms on a small
       screen for a stressed user.
-- [ ] Breathing flow: same pattern, includes a manual breath-count input (numeric, with a simple built-in
+- [x] Breathing flow: same pattern, includes a manual breath-count input (numeric, with a simple built-in
       60-second timer/counter UI since caregivers won't reliably self-time — this is a UI affordance, NOT
       an audio ML feature, keep it a manual tap-counter with a visible countdown).
-- [ ] Result screen: color-coded (RED/YELLOW/GREEN with WCAG-sufficient contrast, not color-alone —
+- [x] Result screen: color-coded (RED/YELLOW/GREEN with WCAG-sufficient contrast, not color-alone —
       pair color with an icon and a text label since some users may have color vision deficiency),
       shows the recommendation, reasons, and dosing table if applicable.
-- [ ] "Start over" and "change answer" affordances — don't force a full restart for one misclick.
-- [ ] Basic responsive layout, mobile-first (assume a mid/low-end Android phone, narrow viewport, possibly
+- [x] "Start over" and "change answer" affordances — don't force a full restart for one misclick.
+- [x] Basic responsive layout, mobile-first (assume a mid/low-end Android phone, narrow viewport, possibly
       spotty connectivity — no dependency on a CDN at runtime beyond first load).
+- [x] Accessibility criteria: labeled inputs, keyboard-navigable, tap targets >=44px, color paired with icon+text label (not color alone).
 
 ## Phase 4 — Testing & QA
 - [ ] End-to-end test: at least one full path per tier (RED/YELLOW/GREEN) per module (diarrhoea, breathing)

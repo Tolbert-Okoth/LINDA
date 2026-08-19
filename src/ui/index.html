@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINDA - Child Health Triage</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <header class="app-header">
+      <h1 id="ui_app_title">LINDA</h1>
+      <div class="lang-toggle">
+        <button id="btn_lang_en" class="lang-btn active" aria-label="Switch to English">EN</button>
+        <button id="btn_lang_sw" class="lang-btn" aria-label="Switch to Swahili">SW</button>
+      </div>
+    </header>
+
+    <main id="main_content" class="main-content" aria-live="polite">
+      <!-- Screens will be injected here by app.js -->
+    </main>
+  </div>
+
+  <template id="tpl_disclaimer">
+    <div class="screen">
+      <h2 id="ui_disclaimer_title"></h2>
+      <p id="ui_disclaimer_text" class="disclaimer-text"></p>
+      <button id="btn_accept_disclaimer" class="btn btn-primary" style="min-height: 44px; min-width: 44px;"></button>
+    </div>
+  </template>
+
+  <template id="tpl_landing">
+    <div class="screen">
+      <div class="input-group">
+        <label for="input_age" id="ui_age_input_title" class="question-title"></label>
+        <input type="number" id="input_age" class="input-field" min="0" max="60" style="min-height: 44px;">
+        <span id="age_error" class="error-text" role="alert" style="display: none;"></span>
+      </div>
+
+      <h3 id="ui_module_selection_title" class="section-title"></h3>
+      <div class="module-cards">
+        <button id="btn_module_diarrhoea" class="btn module-btn" aria-pressed="false" style="min-height: 44px;"></button>
+        <button id="btn_module_breathing" class="btn module-btn" aria-pressed="false" style="min-height: 44px;"></button>
+      </div>
+
+      <button id="btn_start_triage" class="btn btn-primary mt-4" style="min-height: 44px;"></button>
+    </div>
+  </template>
+
+  <template id="tpl_question">
+    <div class="screen question-screen">
+      <h2 id="ui_question_text" class="question-title"></h2>
+      
+      <!-- Yes/No options -->
+      <div id="options_yes_no" class="options-group">
+        <button class="btn option-btn" data-value="true" style="min-height: 44px;">Yes / Ndiyo</button>
+        <button class="btn option-btn" data-value="false" style="min-height: 44px;">No / Hapana</button>
+      </div>
+
+      <!-- Number input (e.g. duration) -->
+      <div id="options_number" class="options-group" style="display: none;">
+        <input type="number" id="input_number_ans" class="input-field" min="0" style="min-height: 44px;">
+        <button id="btn_number_next" class="btn btn-primary mt-2" style="min-height: 44px;"></button>
+      </div>
+
+      <!-- Breathing counter -->
+      <div id="options_counter" class="options-group" style="display: none;">
+        <div class="timer-display">
+          <span id="timer_seconds">60</span>s
+        </div>
+        <button id="btn_start_timer" class="btn btn-secondary mt-2" style="min-height: 44px;"></button>
+        <input type="number" id="input_breath_count" class="input-field mt-2" placeholder="Count" min="0" style="min-height: 44px;">
+        <button id="btn_counter_next" class="btn btn-primary mt-2" style="min-height: 44px;"></button>
+      </div>
+      
+      <div class="actions-row mt-4">
+        <button id="btn_back" class="btn btn-text" style="min-height: 44px;"></button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl_result">
+    <div class="screen result-screen">
+      <div id="result_banner" class="result-banner">
+        <span id="result_icon" class="result-icon" aria-hidden="true"></span>
+        <h2 id="ui_result_title" class="result-title"></h2>
+      </div>
+      
+      <div class="result-content">
+        <p id="ui_result_desc" class="result-desc"></p>
+        <div id="result_action_box" class="action-box">
+          <p id="ui_result_action" class="result-action-text font-bold"></p>
+        </div>
+        
+        <div id="reasons_container" class="reasons-container mt-4">
+          <!-- Reasons injected here -->
+        </div>
+
+        <div id="dosing_container" class="dosing-container mt-4" style="display: none;">
+          <!-- Dosing injected here -->
+        </div>
+      </div>
+
+      <div class="actions-row mt-4">
+        <button id="btn_restart" class="btn btn-outline" style="min-height: 44px;"></button>
+      </div>
+    </div>
+  </template>
+
+  <!-- We use module type so we can import JS files -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

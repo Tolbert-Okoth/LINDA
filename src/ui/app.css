@@ -1,0 +1,244 @@
+:root {
+  --color-primary: #0056b3;
+  --color-primary-hover: #004494;
+  --color-bg: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-text: #212529;
+  --color-text-light: #6c757d;
+  --color-border: #dee2e6;
+  
+  /* Triage Colors - ensuring WCAG contrast */
+  --color-red-bg: #dc3545;
+  --color-red-text: #ffffff;
+  --color-yellow-bg: #ffc107;
+  --color-yellow-text: #212529; /* Dark text on yellow for contrast */
+  --color-green-bg: #28a745;
+  --color-green-text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+.app-container {
+  max-width: 600px; /* Mobile first, capped width on desktop */
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header h1 {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+}
+
+.lang-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.lang-btn {
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 44px; /* A11y tap target */
+  min-width: 44px;
+  font-weight: bold;
+}
+
+.lang-btn.active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.main-content {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px; /* A11y tap target */
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: #e9ecef;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-text {
+  background: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  padding: 0.5rem;
+}
+
+.module-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.module-btn {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  color: var(--color-text);
+  padding: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.module-btn[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background-color: #f0f7ff;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  min-height: 44px; /* A11y tap target */
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.error-text {
+  color: var(--color-red-bg);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1.5rem; }
+
+/* Triage Result Styles */
+.result-banner {
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.result-banner.RED {
+  background-color: var(--color-red-bg);
+  color: var(--color-red-text);
+}
+
+.result-banner.YELLOW {
+  background-color: var(--color-yellow-bg);
+  color: var(--color-yellow-text);
+}
+
+.result-banner.GREEN {
+  background-color: var(--color-green-bg);
+  color: var(--color-green-text);
+}
+
+.result-icon {
+  font-size: 2rem;
+}
+
+.action-box {
+  background-color: #f8f9fa;
+  border-left: 4px solid var(--color-text);
+  padding: 1rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+}
+
+.dosing-card {
+  background-color: #f0fdf4;
+  border: 1px solid #c6f6d5;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.dosing-card h4 {
+  color: #22543d;
+  margin-bottom: 0.5rem;
+}
+
+.timer-display {
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  color: var(--color-primary);
+  margin: 1rem 0;
+}
