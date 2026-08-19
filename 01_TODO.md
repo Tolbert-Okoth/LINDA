@@ -24,7 +24,7 @@ it came from in a code comment.
       everything reads from this file. Populate it from `02_DATA_SOURCES.md` §Thresholds.
 
 ## Phase 1 — Core logic (build this before any UI)
-- [ ] Implement `classifyAge(ageInMonths)` → returns one of `young_infant` (0–2mo), `infant` (2–12mo),
+- [x] Implement `classifyAge(ageInMonths)` → returns one of `young_infant` (0–2mo), `infant` (2–12mo),
       `child` (12–59mo). Unit test all three bands plus boundary values (exactly 2mo, exactly 12mo,
       exactly 59mo, and 60mo → should reject/route to "see a clinician, this tool is for under-5s only").
 - [ ] Implement `checkGeneralDangerSigns(answers)` → boolean. This runs FIRST in every flow, before the
