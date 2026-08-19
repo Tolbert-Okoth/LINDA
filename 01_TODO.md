@@ -37,7 +37,7 @@ it came from in a code comment.
       age-specific fast-breathing cutoffs in `02_DATA_SOURCES.md` §Breathing. Unit test the exact boundary
       breath counts (e.g. 49 vs 50 for the 2–12mo band) since off-by-one here is a real safety bug, not a
       cosmetic one.
-- [ ] Implement `getOrsZincDosing(ageband, weightKg | null)` → dosing instructions, GREEN-tier diarrhoea
+- [x] Implement `getOrsZincDosing(ageband, weightKg | null)` → dosing instructions, GREEN-tier diarrhoea
       only. If weight is unknown, fall back to age-band default dosing (never block on a missing weight —
       caregivers often won't know it).
 - [ ] Write a top-level `runTriage(module, ageInMonths, answers)` that composes the above in the correct
