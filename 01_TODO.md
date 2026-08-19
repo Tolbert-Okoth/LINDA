@@ -33,7 +33,7 @@ it came from in a code comment.
 - [x] Implement `classifyDiarrhoea(ageband, answers)` → `{tier: GREEN|YELLOW|RED, reasons: [...]}`
       per the dehydration decision tree in `02_DATA_SOURCES.md` §Diarrhoea. Unit test every leaf of the
       tree, not just the happy path.
-- [ ] Implement `classifyBreathing(ageband, respiratoryRate, answers)` → `{tier, reasons}` using the
+- [x] Implement `classifyBreathing(ageband, respiratoryRate, answers)` → `{tier, reasons}` using the
       age-specific fast-breathing cutoffs in `02_DATA_SOURCES.md` §Breathing. Unit test the exact boundary
       breath counts (e.g. 49 vs 50 for the 2–12mo band) since off-by-one here is a real safety bug, not a
       cosmetic one.
