@@ -1,0 +1,100 @@
+{
+  "source": "WHO Integrated Management of Childhood Illness (IMCI) / 02_DATA_SOURCES.md",
+  "age_bands": {
+    "young_infant": {
+      "min_months": 0,
+      "max_months": 2,
+      "label": "0–2 months (Young infant)"
+    },
+    "infant": {
+      "min_months": 2,
+      "max_months": 12,
+      "label": "2–12 months (Infant)"
+    },
+    "child": {
+      "min_months": 12,
+      "max_months": 60,
+      "label": "12–59 months (Child)"
+    },
+    "max_allowed_months": 60
+  },
+  "general_danger_signs": {
+    "young_infant": [
+      { "id": "not_feeding_well", "source_section": "§GeneralDangerSigns" },
+      { "id": "convulsions", "source_section": "§GeneralDangerSigns" },
+      { "id": "fast_or_difficult_breathing", "source_section": "§GeneralDangerSigns" },
+      { "id": "severe_chest_indrawing", "source_section": "§GeneralDangerSigns" },
+      { "id": "fever_or_low_temp", "source_section": "§GeneralDangerSigns" },
+      { "id": "abnormal_movement", "source_section": "§GeneralDangerSigns" }
+    ],
+    "older_child": [
+      { "id": "unable_to_drink", "source_section": "§GeneralDangerSigns" },
+      { "id": "vomits_everything", "source_section": "§GeneralDangerSigns" },
+      { "id": "convulsions", "source_section": "§GeneralDangerSigns" },
+      { "id": "lethargic_or_unconscious", "source_section": "§GeneralDangerSigns" }
+    ]
+  },
+  "breathing": {
+    "fast_breathing_cutoffs": {
+      "young_infant": { "threshold_bpm": 60, "source_section": "§Breathing" },
+      "infant": { "threshold_bpm": 50, "source_section": "§Breathing" },
+      "child": { "threshold_bpm": 40, "source_section": "§Breathing" }
+    },
+    "danger_signs": {
+      "young_infant": ["chest_indrawing", "stridor_calm"],
+      "older_child": ["chest_indrawing", "stridor_calm"]
+    }
+  },
+  "diarrhoea": {
+    "severe_dehydration_min_signs": 2,
+    "some_dehydration_min_signs": 2,
+    "persistent_diarrhoea_days_threshold": 14,
+    "severe_dehydration_signs": [
+      "lethargic_or_unconscious",
+      "sunken_eyes",
+      "drinks_poorly_or_unable",
+      "skin_pinch_very_slow"
+    ],
+    "some_dehydration_signs": [
+      "restless_or_irritable",
+      "sunken_eyes",
+      "drinks_eagerly_thirsty",
+      "skin_pinch_slow"
+    ]
+  },
+  "dosing": {
+    "zinc": {
+      "under_6_months": {
+        "dose_mg_per_day": 10,
+        "duration_days": 14,
+        "source_section": "§ORS and Zinc Dosing"
+      },
+      "6_to_59_months": {
+        "dose_mg_per_day": 20,
+        "duration_days": 14,
+        "source_section": "§ORS and Zinc Dosing"
+      }
+    },
+    "ors": {
+      "under_6_months": {
+        "guidance": "continue_breastfeeding_primary",
+        "consult_required": true,
+        "source_section": "§ORS and Zinc Dosing"
+      },
+      "6_to_23_months": {
+        "min_ml_per_stool": 50,
+        "max_ml_per_stool": 100,
+        "source_section": "§ORS and Zinc Dosing"
+      },
+      "24_to_59_months": {
+        "min_ml_per_stool": 100,
+        "max_ml_per_stool": 200,
+        "source_section": "§ORS and Zinc Dosing"
+      }
+    },
+    "feeding": {
+      "mandatory_instruction": "continue_feeding_always",
+      "source_section": "§ORS and Zinc Dosing"
+    }
+  }
+}

@@ -11,15 +11,15 @@ it came from in a code comment.
 ---
 
 ## Phase 0 — Setup
-- [ ] Initialize repo structure: `/src/logic`, `/src/ui`, `/src/i18n`, `/src/data`, `/tests`, `/docs`
-- [ ] Create `AGENTS.md` at repo root by copying `03_AGENTS_RULES.md` verbatim — this is the governance
+- [x] Initialize repo structure: `/src/logic`, `/src/ui`, `/src/i18n`, `/src/data`, `/tests`, `/docs`
+- [x] Create `AGENTS.md` at repo root by copying `03_AGENTS_RULES.md` verbatim — this is the governance
       file for any future session (human or agent) working on this repo. Keep it in sync if rules change.
-- [ ] Choose stack and record the decision + one-line reason in `/docs/DECISIONS.md`:
+- [x] Choose stack and record the decision + one-line reason in `/docs/DECISIONS.md`:
       default assumption = plain web app (HTML/CSS/vanilla JS or lightweight framework), because it's
       installable-free, works on low-end Android browsers, and needs no app-store review cycle. Deviate
       only if a constraint in this repo (e.g. an existing package.json) says otherwise.
-- [ ] Set up a test runner (whatever is idiomatic for the chosen stack). No stack should ship without one.
-- [ ] Create `/src/data/imci_thresholds.json` (or equivalent typed module) as the SINGLE source of truth
+- [x] Set up a test runner (whatever is idiomatic for the chosen stack). No stack should ship without one.
+- [x] Create `/src/data/imci_thresholds.json` (or equivalent typed module) as the SINGLE source of truth
       for every age cutoff, danger sign, and dosing number. Nothing elsewhere hardcodes a medical number —
       everything reads from this file. Populate it from `02_DATA_SOURCES.md` §Thresholds.
 

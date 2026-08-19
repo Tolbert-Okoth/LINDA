@@ -1,0 +1,12 @@
+{
+  "name": "linda-triage",
+  "version": "1.0.0",
+  "description": "Caregiver-facing child-health triage tool for Kenya (WHO IMCI compliant)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": ["imci", "child-health", "triage", "kenya", "offline-first"],
+  "author": "",
+  "license": "UNLICENSED"
+}
