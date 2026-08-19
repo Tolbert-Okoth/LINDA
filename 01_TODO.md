@@ -40,11 +40,11 @@ it came from in a code comment.
 - [x] Implement `getOrsZincDosing(ageband, weightKg | null)` → dosing instructions, GREEN-tier diarrhoea
       only. If weight is unknown, fall back to age-band default dosing (never block on a missing weight —
       caregivers often won't know it).
-- [ ] Write a top-level `runTriage(module, ageInMonths, answers)` that composes the above in the correct
+- [x] Write a top-level `runTriage(module, ageInMonths, answers)` that composes the above in the correct
       order: age classify → general danger signs → module-specific logic → dosing lookup if applicable.
       This is the ONE function the UI calls. UI must never call the sub-functions directly or reimplement
       any branching.
-- [ ] Full test suite for Phase 1 must pass before starting Phase 2. Do not proceed with a red test suite.
+- [x] Full test suite for Phase 1 must pass before starting Phase 2. Do not proceed with a red test suite.
 
 ## Phase 2 — Content & i18n
 - [ ] Build `/src/i18n/en.json` and `/src/i18n/sw.json` with every user-facing string as a key. No English
