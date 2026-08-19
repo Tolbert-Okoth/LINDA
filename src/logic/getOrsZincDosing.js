@@ -11,24 +11,24 @@ import imciThresholds from '../data/imci_thresholds.json' with { type: 'json' };
  */
 export function getOrsZincDosing(ageInMonths, weightKg = null) {
   const dosing = imciThresholds.dosing;
-  
-  let zincDose;
-  let orsDose;
 
   // Zinc Dosing
-  if (ageInMonths < 6) {
-    zincDose = dosing.zinc.under_6_months;
-  } else {
-    zincDose = dosing.zinc["6_to_59_months"];
-  }
+  const zincUnder6 = dosing.zinc.under_6_months;
+  const zinc6To59 = dosing.zinc["6_to_59_months"];
+  const zincDose = ageInMonths < zincUnder6.max_months ? zincUnder6 : zinc6To59;
 
   // ORS Dosing
-  if (ageInMonths < 6) {
-    orsDose = dosing.ors.under_6_months;
-  } else if (ageInMonths >= 6 && ageInMonths < 24) {
-    orsDose = dosing.ors["6_to_23_months"];
+  const orsUnder6 = dosing.ors.under_6_months;
+  const ors6To23 = dosing.ors["6_to_23_months"];
+  const ors24To59 = dosing.ors["24_to_59_months"];
+
+  let orsDose;
+  if (ageInMonths < orsUnder6.max_months) {
+    orsDose = orsUnder6;
+  } else if (ageInMonths < ors6To23.max_months) {
+    orsDose = ors6To23;
   } else {
-    orsDose = dosing.ors["24_to_59_months"];
+    orsDose = ors24To59;
   }
 
   return {

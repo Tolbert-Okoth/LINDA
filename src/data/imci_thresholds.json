@@ -65,11 +65,15 @@
   "dosing": {
     "zinc": {
       "under_6_months": {
+        "min_months": 0,
+        "max_months": 6,
         "dose_mg_per_day": 10,
         "duration_days": 14,
         "source_section": "§ORS and Zinc Dosing"
       },
       "6_to_59_months": {
+        "min_months": 6,
+        "max_months": 60,
         "dose_mg_per_day": 20,
         "duration_days": 14,
         "source_section": "§ORS and Zinc Dosing"
@@ -77,16 +81,22 @@
     },
     "ors": {
       "under_6_months": {
+        "min_months": 0,
+        "max_months": 6,
         "guidance": "continue_breastfeeding_primary",
         "consult_required": true,
         "source_section": "§ORS and Zinc Dosing"
       },
       "6_to_23_months": {
+        "min_months": 6,
+        "max_months": 24,
         "min_ml_per_stool": 50,
         "max_ml_per_stool": 100,
         "source_section": "§ORS and Zinc Dosing"
       },
       "24_to_59_months": {
+        "min_months": 24,
+        "max_months": 60,
         "min_ml_per_stool": 100,
         "max_ml_per_stool": 200,
         "source_section": "§ORS and Zinc Dosing"

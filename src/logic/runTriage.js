@@ -33,7 +33,8 @@ export function runTriage(module, ageInMonths, answers = {}) {
       tier: 'RED',
       classification: 'general_danger_signs_present',
       reasons: dangerSignsResult.presentSigns,
-      ageBand
+      ageBand,
+      dosing: null
     };
   }
 

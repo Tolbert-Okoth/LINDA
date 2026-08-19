@@ -59,17 +59,19 @@
 
       <!-- Number input (e.g. duration) -->
       <div id="options_number" class="options-group" style="display: none;">
-        <input type="number" id="input_number_ans" class="input-field" min="0" style="min-height: 44px;">
+        <label for="input_number_ans" id="label_number_ans" class="sr-only">Number of days</label>
+        <input type="number" id="input_number_ans" class="input-field" min="0" style="min-height: 44px;" aria-label="Number of days">
         <button id="btn_number_next" class="btn btn-primary mt-2" style="min-height: 44px;"></button>
       </div>
 
       <!-- Breathing counter -->
       <div id="options_counter" class="options-group" style="display: none;">
-        <div class="timer-display">
+        <div class="timer-display" aria-live="polite">
           <span id="timer_seconds">60</span>s
         </div>
         <button id="btn_start_timer" class="btn btn-secondary mt-2" style="min-height: 44px;"></button>
-        <input type="number" id="input_breath_count" class="input-field mt-2" placeholder="Count" min="0" style="min-height: 44px;">
+        <label for="input_breath_count" id="label_breath_count" class="sr-only">Breath count in 60 seconds</label>
+        <input type="number" id="input_breath_count" class="input-field mt-2" placeholder="Count" min="0" style="min-height: 44px;" aria-label="Breath count in 60 seconds">
         <button id="btn_counter_next" class="btn btn-primary mt-2" style="min-height: 44px;"></button>
       </div>
       
