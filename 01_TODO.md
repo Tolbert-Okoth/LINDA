@@ -47,15 +47,15 @@ it came from in a code comment.
 - [x] Full test suite for Phase 1 must pass before starting Phase 2. Do not proceed with a red test suite.
 
 ## Phase 2 — Content & i18n
-- [ ] Build `/src/i18n/en.json` and `/src/i18n/sw.json` with every user-facing string as a key. No English
+- [x] Build `/src/i18n/en.json` and `/src/i18n/sw.json` with every user-facing string as a key. No English
       string may appear inline in UI code — everything must resolve through the i18n lookup, even if the
       Swahili value is a placeholder TODO for now (flag untranslated strings in `/docs/i18n_gaps.md`).
-- [ ] Write the actual copy for each tier's output screen: what GREEN says (home care steps + dosing),
+- [x] Write the actual copy for each tier's output screen: what GREEN says (home care steps + dosing),
       what YELLOW says (seek care today — where, what to bring), what RED says (seek emergency care NOW —
       make it feel urgent without inducing panic-paralysis; short sentences, one primary action).
       Never use the word "diagnose" or phrase anything as "your child has X." Always phrase as
       "these signs suggest your child needs [urgency level] care."
-- [ ] Add a one-time, dismissible disclaimer shown before first use: this tool does not replace a health
+- [x] Add a one-time, dismissible disclaimer shown before first use: this tool does not replace a health
       worker, and if in doubt, always seek care. Store dismissal locally, don't nag on every session but
       don't hide safety information behind a wall either — keep it one screen, not a EULA wall.
 
