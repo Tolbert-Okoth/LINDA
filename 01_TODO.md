@@ -30,7 +30,7 @@ it came from in a code comment.
 - [x] Implement `checkGeneralDangerSigns(answers)` → boolean. This runs FIRST in every flow, before the
       condition-specific logic. If true, short-circuits to RED immediately. Danger signs list is in
       `02_DATA_SOURCES.md` §GeneralDangerSigns — do not add or remove signs from that list.
-- [ ] Implement `classifyDiarrhoea(ageband, answers)` → `{tier: GREEN|YELLOW|RED, reasons: [...]}`
+- [x] Implement `classifyDiarrhoea(ageband, answers)` → `{tier: GREEN|YELLOW|RED, reasons: [...]}`
       per the dehydration decision tree in `02_DATA_SOURCES.md` §Diarrhoea. Unit test every leaf of the
       tree, not just the happy path.
 - [ ] Implement `classifyBreathing(ageband, respiratoryRate, answers)` → `{tier, reasons}` using the
