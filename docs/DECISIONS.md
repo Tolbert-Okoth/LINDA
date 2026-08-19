@@ -22,3 +22,7 @@ This document logs architectural and technical choices, and edge-case resolution
 
 ## 5. Offline & Privacy Guardrails
 - **Decision**: 100% client-side execution. Zero analytics, zero telemetry, zero remote tracking.
+
+## 6. Adversarial Testing Bug Log
+- **Bug/Finding**: During adversarial testing, the test variable `not_able_to_drink` was used instead of the dictionary-defined `unable_to_drink`. This caused a dangerous false negative where a RED danger sign was ignored.
+- **Decision/Fix**: The JSON structure keys are the absolute ground truth. The test was fixed to match the dictionary key `unable_to_drink`. Verified that any unknown symptom keys are safely ignored and do not falsely downgrade a result.

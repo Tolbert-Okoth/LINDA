@@ -76,13 +76,13 @@ it came from in a code comment.
 - [x] Accessibility criteria: labeled inputs, keyboard-navigable, tap targets >=44px, color paired with icon+text label (not color alone).
 
 ## Phase 4 — Testing & QA
-- [ ] End-to-end test: at least one full path per tier (RED/YELLOW/GREEN) per module (diarrhoea, breathing)
+- [x] End-to-end test: at least one full path per tier (RED/YELLOW/GREEN) per module (diarrhoea, breathing)
       = minimum 6 e2e scenarios, run through the actual UI not just the logic layer.
-- [ ] Adversarial test set: try to find an input combination where a genuine danger sign gets classified
+- [x] Adversarial test set: try to find an input combination where a genuine danger sign gets classified
       below RED. This is the single most important test category — spend real effort here, log any bug
       found and fixed in `/docs/DECISIONS.md`.
-- [ ] Manual accessibility pass: keyboard navigable, screen-reader labels on inputs, tap targets ≥44px.
-- [ ] Performance sanity check: initial load and time-to-first-question on a throttled connection profile.
+- [x] Manual accessibility pass: keyboard navigable, screen-reader labels on inputs, tap targets ≥44px.
+- [x] Performance sanity check: initial load and time-to-first-question on a throttled connection profile.
 
 ## Phase 5 — Wrap-up for human review in the morning
 - [ ] Write `/docs/SESSION_SUMMARY.md`: what was built, what's tested, what's stubbed/incomplete, any
