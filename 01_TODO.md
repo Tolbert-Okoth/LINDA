@@ -27,7 +27,7 @@ it came from in a code comment.
 - [x] Implement `classifyAge(ageInMonths)` → returns one of `young_infant` (0–2mo), `infant` (2–12mo),
       `child` (12–59mo). Unit test all three bands plus boundary values (exactly 2mo, exactly 12mo,
       exactly 59mo, and 60mo → should reject/route to "see a clinician, this tool is for under-5s only").
-- [ ] Implement `checkGeneralDangerSigns(answers)` → boolean. This runs FIRST in every flow, before the
+- [x] Implement `checkGeneralDangerSigns(answers)` → boolean. This runs FIRST in every flow, before the
       condition-specific logic. If true, short-circuits to RED immediately. Danger signs list is in
       `02_DATA_SOURCES.md` §GeneralDangerSigns — do not add or remove signs from that list.
 - [ ] Implement `classifyDiarrhoea(ageband, answers)` → `{tier: GREEN|YELLOW|RED, reasons: [...]}`
