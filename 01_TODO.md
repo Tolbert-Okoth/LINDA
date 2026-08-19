@@ -85,11 +85,11 @@ it came from in a code comment.
 - [x] Performance sanity check: initial load and time-to-first-question on a throttled connection profile.
 
 ## Phase 5 — Wrap-up for human review in the morning
-- [ ] Write `/docs/SESSION_SUMMARY.md`: what was built, what's tested, what's stubbed/incomplete, any
+- [x] Write `/docs/SESSION_SUMMARY.md`: what was built, what's tested, what's stubbed/incomplete, any
       judgment calls made where `02_DATA_SOURCES.md` was ambiguous, and a clear "start here" pointer for
       the next session.
-- [ ] Update this TODO file's checkboxes to reflect true state — do not mark something done that isn't
+- [x] Update this TODO file's checkboxes to reflect true state — do not mark something done that isn't
       fully working; partial progress goes in SESSION_SUMMARY.md, not a false checkmark here.
-- [ ] List explicitly, in SESSION_SUMMARY.md, any place where you had to guess a medical number because
+- [x] List explicitly, in SESSION_SUMMARY.md, any place where you had to guess a medical number because
       `02_DATA_SOURCES.md` didn't cover it — these MUST be human-verified before this tool touches a real
       user, and the build should not silently ship a guessed number as if it were sourced.
