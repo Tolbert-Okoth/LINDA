@@ -31,3 +31,9 @@ test('i18n - string interpolation', () => {
   const strSw = t('dosing_zinc_instruction', { dose: 10, duration: 14 });
   assert.equal(strSw, 'Mpe 10 mg za Zinki mara moja kwa siku kwa siku 14.');
 });
+
+test('i18n - Swahili GREEN title is HUDUMA YA NYUMBANI', () => {
+  setLanguage('sw');
+  assert.equal(t('result_green_title'), 'HUDUMA YA NYUMBANI');
+  assert.equal(t('return_immediately_title'), 'Tafuta Matibabu Mara Moja Ikiwa Mtoto Wako:');
+});

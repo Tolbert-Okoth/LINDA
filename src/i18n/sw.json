@@ -47,7 +47,7 @@
   "result_yellow_desc": "Dalili hizi zinaonyesha mtoto wako anahitaji matibabu kutoka kwa mhudumu wa afya leo.",
   "result_yellow_action": "Nenda kwenye kituo cha afya leo. Beba kadi ya kliniki ya mtoto.",
   
-  "result_green_title": "DIBITI NYUMBANI",
+  "result_green_title": "HUDUMA YA NYUMBANI",
   "result_green_desc": "Dalili hizi zinaonyesha mtoto wako anaweza kuhudumiwa nyumbani kwa sasa. Fuatilia kwa karibu dalili zozote za kuzidiwa.",
   "result_green_action": "Fuata hatua za huduma ya nyumbani hapa chini.",
   
@@ -59,6 +59,13 @@
   
   "feeding_always_title": "Chakula",
   "feeding_always_instruction": "Endelea kunyonyesha na kumlisha mtoto kawaida ili kudumisha nguvu.",
+  
+  "return_immediately_title": "Tafuta Matibabu Mara Moja Ikiwa Mtoto Wako:",
+  "return_sign_unable_drink": "Hawezi kunywa au kunyonya, au anakunywa kwa shida sana",
+  "return_sign_vomits_everything": "Anatapika kila kitu",
+  "return_sign_breathing": "Anapata pumzi ya haraka au ya shida",
+  "return_sign_blood_stool": "Anatoa damu kwenye kinyesi",
+  "return_sign_fever_worse": "Anapata homa au hali yake inazidi kuwa mbaya",
   
   "reason_general_danger_signs_present": "Kuna dalili ya hatari kwa ujumla.",
   "reason_severe_dehydration": "Kuna dalili za upungufu mkali wa maji mwilini.",

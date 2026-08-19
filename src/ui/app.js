@@ -377,6 +377,37 @@ function renderResult() {
       dosingContainer.appendChild(fCard);
     }
   }
+
+  // Render return-immediately safety precautions on GREEN results (IMCI safety net)
+  if (triageResult.tier === 'GREEN') {
+    const precautionsContainer = document.createElement('div');
+    precautionsContainer.className = 'precautions-card mt-4';
+    
+    const pTitle = document.createElement('h4');
+    pTitle.textContent = t('return_immediately_title');
+    pTitle.className = 'precautions-title';
+    precautionsContainer.appendChild(pTitle);
+
+    const pList = document.createElement('ul');
+    pList.className = 'precautions-list';
+
+    const returnSigns = [
+      'return_sign_unable_drink',
+      'return_sign_vomits_everything',
+      'return_sign_breathing',
+      'return_sign_blood_stool',
+      'return_sign_fever_worse'
+    ];
+
+    returnSigns.forEach(signKey => {
+      const li = document.createElement('li');
+      li.textContent = t(signKey);
+      pList.appendChild(li);
+    });
+
+    precautionsContainer.appendChild(pList);
+    tpl.querySelector('.result-content').appendChild(precautionsContainer);
+  }
   
   const btnRestart = tpl.getElementById('btn_restart');
   btnRestart.textContent = t('btn_start_over');

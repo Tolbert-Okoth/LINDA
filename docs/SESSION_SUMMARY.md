@@ -61,10 +61,14 @@
 - Grep audit on `/src/logic/` confirmed **zero medical numeric literals hardcoded in logic**.
 - All age bands (0, 2, 12, 60), breath-count cutoffs (60, 50, 40), sign minimums (2), persistent diarrhoea thresholds (14), and dosing age boundaries (0, 6, 24, 60 months) are loaded directly from `/src/data/imci_thresholds.json`.
 
+### 6. IMCI Return Precautions & Swahili Title Correction
+- **Return Precautions Safety Net**: Added concrete "Seek Care Immediately If" return danger signs to all GREEN results (cannot drink/breastfeed, vomits everything, fast/difficult breathing, blood in stool, fever/worsening).
+- **Swahili Title Fix**: Corrected GREEN tier title from `"DIBITI NYUMBANI"` to `"HUDUMA YA NYUMBANI"` (Home Care).
+
 ---
 
 ## Test Suite Status
-Full test suite passing (`42 tests across 8 test suites`, 0 failures):
+Full test suite passing (`43 tests across 8 test suites`, 0 failures):
 - `tests/adversarial.test.js` (13 tests)
 - `tests/checkGeneralDangerSigns.test.js` (3 tests)
 - `tests/classifyAge.test.js` (1 test)
@@ -72,11 +76,11 @@ Full test suite passing (`42 tests across 8 test suites`, 0 failures):
 - `tests/classifyDiarrhoea.test.js` (4 tests)
 - `tests/e2e.test.js` (6 tests)
 - `tests/getOrsZincDosing.test.js` (3 tests)
-- `tests/i18n.test.js` (4 tests)
+- `tests/i18n.test.js` (5 tests)
 - `tests/runTriage.test.js` (5 tests)
 
 ---
 
 ## Human Clinical Review Needed
-1. **Plain-Language Pass**: Review the user-facing result copy below.
-2. **Swahili Terminology**: Validate the Swahili translations with a Kenyan clinical professional.
+1. **Plain-Language Pass**: Review the user-facing result copy in the conversation log.
+2. **Swahili Terminology**: Validate the complete Swahili vocabulary with a Kenyan clinical professional.

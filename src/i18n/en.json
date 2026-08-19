@@ -60,6 +60,13 @@
   "feeding_always_title": "Feeding",
   "feeding_always_instruction": "Continue breastfeeding and feeding the child normally to maintain strength.",
   
+  "return_immediately_title": "Seek Care Immediately If Your Child:",
+  "return_sign_unable_drink": "Cannot drink or breastfeed, or drinks poorly",
+  "return_sign_vomits_everything": "Vomits everything",
+  "return_sign_breathing": "Develops fast or difficult breathing",
+  "return_sign_blood_stool": "Has blood in the stool",
+  "return_sign_fever_worse": "Develops a fever or condition gets worse",
+  
   "reason_general_danger_signs_present": "A general danger sign is present.",
   "reason_severe_dehydration": "Signs of severe dehydration are present.",
   "reason_some_dehydration": "Signs of some dehydration are present.",

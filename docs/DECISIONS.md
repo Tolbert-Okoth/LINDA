@@ -26,3 +26,7 @@ This document logs architectural and technical choices, and edge-case resolution
 ## 6. Adversarial Testing Bug Log
 - **Bug/Finding**: During adversarial testing, the test variable `not_able_to_drink` was used instead of the dictionary-defined `unable_to_drink`. This caused a dangerous false negative where a RED danger sign was ignored.
 - **Decision/Fix**: The JSON structure keys are the absolute ground truth. The test was fixed to match the dictionary key `unable_to_drink`. Verified that any unknown symptom keys are safely ignored and do not falsely downgrade a result.
+
+## 7. Swahili Terminology & IMCI Return Precautions
+- **Decision**: Updated Swahili GREEN-tier title from `"DIBITI NYUMBANI"` to `"HUDUMA YA NYUMBANI"` (Home Care). Added explicit, structured "Return Immediately If" danger sign precaution list to all GREEN-tier result screens per standard IMCI protocol.
+- **Rationale**: "Dibiti" was an invalid translation for home management. Surfacing explicit return danger signs prevents parents from assuming a GREEN result permanently rules out downstream clinical deterioration.

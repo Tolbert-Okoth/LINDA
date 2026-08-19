@@ -259,3 +259,24 @@ body {
   color: var(--color-primary);
   margin: 1rem 0;
 }
+
+.precautions-card {
+  background-color: #fffaf0;
+  border: 2px solid #feebc8;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.precautions-title {
+  color: #7b341e;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.precautions-list {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #742a2a;
+}
