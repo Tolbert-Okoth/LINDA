@@ -2,6 +2,7 @@ import { setLanguage, getLanguage, t } from '../i18n/i18n.js';
 import { runTriage } from '../logic/runTriage.js';
 import { checkGeneralDangerSigns } from '../logic/checkGeneralDangerSigns.js';
 import { classifyAge } from '../logic/classifyAge.js';
+import { getOrsZincDosing } from '../logic/getOrsZincDosing.js';
 import imciThresholds from '../data/imci_thresholds.json' with { type: 'json' };
 
 // Views
@@ -13,10 +14,10 @@ const VIEWS = {
 
 let currentView = VIEWS.HOME;
 
-// Clinical Session State
+// Real Clinical Session State
 let session = {
   ageInMonths: 14,
-  module: null,
+  module: 'diarrhoea',
   answers: {},
   stepIndex: 0,
   isComplete: false,
@@ -36,16 +37,38 @@ const dockAdd = document.getElementById('dock_tab_add');
 const chatContainer = document.getElementById('chat_messages_container');
 const chatInput = document.getElementById('input_chat_text');
 const btnChatSend = document.getElementById('btn_chat_send');
+const btnChatMic = document.getElementById('btn_chat_mic');
 const btnChatLang = document.getElementById('btn_chat_lang_toggle');
 const labelLangActive = document.getElementById('label_lang_active');
+const labelHomeLang = document.getElementById('label_home_lang');
 
+// Home Dashboard Elements
+const ageDisplay = document.getElementById('age_stepper_display');
+const ageBandDisplay = document.getElementById('age_band_display');
 const pillAge = document.getElementById('pill_val_age');
+const pillCutoff = document.getElementById('pill_val_cutoff');
+const pillZinc = document.getElementById('pill_val_zinc');
 const pillTier = document.getElementById('pill_val_tier');
-const pillReadiness = document.getElementById('pill_val_readiness');
+const pillOrs = document.getElementById('pill_val_ors');
 const gaugeNumber = document.getElementById('gauge_main_number');
 const gaugeLabel = document.getElementById('gauge_main_label');
+const gaugeActiveArc = document.getElementById('gauge_active_arc');
+const gaugeCrown = document.getElementById('gauge_crown_icon');
+const heroTitle = document.getElementById('hero_title');
+const heroDesc = document.getElementById('hero_desc');
 
-// Breath Timer State
+// Orb Breath Counter Elements
+const orbTapArea = document.getElementById('orb_tap_area');
+const orbVisual = document.getElementById('orb_visual_el');
+const orbOverlay = document.getElementById('orb_count_overlay');
+const orbLiveCount = document.getElementById('orb_live_count');
+const orbListeningStatus = document.getElementById('orb_listening_status');
+const orbQuoteText = document.getElementById('orb_quote_text');
+const btnOrbMic = document.getElementById('btn_orb_mic');
+const btnOrbOptions = document.getElementById('btn_orb_options');
+
+// Breath Counter State
+let breathCount = 0;
 let timerInterval = null;
 let timerRunning = false;
 
@@ -57,6 +80,23 @@ function init() {
   dockAdd.addEventListener('click', () => {
     startNewIntake('diarrhoea');
     switchView(VIEWS.CHAT);
+  });
+
+  // Home Age Steppers
+  document.getElementById('btn_age_minus').addEventListener('click', () => {
+    if (session.ageInMonths > 1) {
+      session.ageInMonths--;
+      updateHomeMetrics();
+      renderChatMessages();
+    }
+  });
+
+  document.getElementById('btn_age_plus').addEventListener('click', () => {
+    if (session.ageInMonths < 59) {
+      session.ageInMonths++;
+      updateHomeMetrics();
+      renderChatMessages();
+    }
   });
 
   // Home Screen Quick Triggers
@@ -79,14 +119,25 @@ function init() {
     switchView(VIEWS.CHAT);
   });
 
+  document.getElementById('btn_notification').addEventListener('click', toggleLanguage);
+
   // Phone 2 (Orb Advisor) Triggers
   document.getElementById('btn_close_orb').addEventListener('click', () => switchView(VIEWS.HOME));
   document.getElementById('btn_orb_prev').addEventListener('click', () => switchView(VIEWS.HOME));
-  document.getElementById('btn_orb_mic').addEventListener('click', toggleBreathTimer);
+  btnOrbMic.addEventListener('click', toggleBreathTimer);
+  orbTapArea.addEventListener('click', registerBreathTap);
+  btnOrbOptions.addEventListener('click', () => {
+    // Send counted rate to chat session
+    session.module = 'breathing';
+    session.answers['respiratoryRate'] = breathCount || 38;
+    switchView(VIEWS.CHAT);
+    renderChatMessages();
+  });
 
   // Phone 3 (Chat) Triggers
   document.getElementById('btn_chat_back').addEventListener('click', () => switchView(VIEWS.HOME));
   btnChatLang.addEventListener('click', toggleLanguage);
+  btnChatMic.addEventListener('click', () => switchView(VIEWS.ORB));
   btnChatSend.addEventListener('click', handleChatSubmit);
   chatInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') handleChatSubmit();
@@ -99,11 +150,12 @@ function init() {
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(err => {
-      console.warn('PWA service worker offline cache active');
+      console.warn('PWA service worker offline active');
     });
   }
 
-  // Initial Intake Flow
+  // Initial Metrics & Flow
+  updateHomeMetrics();
   startNewIntake('diarrhoea');
 }
 
@@ -132,14 +184,70 @@ function toggleLanguage() {
   const nextLang = current === 'en' ? 'sw' : 'en';
   setLanguage(nextLang);
   labelLangActive.textContent = nextLang === 'en' ? 'SW' : 'EN';
+  labelHomeLang.textContent = nextLang.toUpperCase();
   
-  // Re-render chat messages with updated language
+  updateHomeMetrics();
   renderChatMessages();
+}
+
+function updateHomeMetrics() {
+  const age = session.ageInMonths;
+  const ageCheck = classifyAge(age);
+  const band = ageCheck.ageBand;
+
+  // Update Stepper text
+  ageDisplay.textContent = getLanguage() === 'sw' ? `Umri wa Mtoto: Miezi ${age}` : `Child Age: ${age} Months`;
+  
+  let bandLabel = 'Child (12–59m)';
+  let cutoffBpm = '≥40';
+  if (band === 'young_infant') {
+    bandLabel = 'Young Infant (0–2m)';
+    cutoffBpm = '≥60';
+  } else if (band === 'infant') {
+    bandLabel = 'Infant (2–12m)';
+    cutoffBpm = '≥50';
+  }
+  ageBandDisplay.textContent = `IMCI Band: ${bandLabel}`;
+
+  // Update 5 Real Metric Pills
+  pillAge.textContent = `${age}m`;
+  pillCutoff.textContent = cutoffBpm;
+
+  // Real Calculated Dosing for this age
+  const calculatedDosing = getOrsZincDosing(age);
+  if (calculatedDosing && calculatedDosing.zinc) {
+    pillZinc.textContent = `${calculatedDosing.zinc.dose_mg_per_day}mg`;
+  } else {
+    pillZinc.textContent = 'None';
+  }
+
+  if (calculatedDosing && calculatedDosing.ors) {
+    if (calculatedDosing.ors.guidance === 'continue_breastfeeding_primary') {
+      pillOrs.textContent = 'Breastfeed';
+    } else {
+      pillOrs.textContent = `${calculatedDosing.ors.min_ml_per_stool}-${calculatedDosing.ors.max_ml_per_stool}ml`;
+    }
+  }
+
+  // Update Spotlight Hero Card based on current session result or baseline
+  if (!session.result) {
+    pillTier.textContent = 'Ready';
+    gaugeNumber.textContent = '100';
+    gaugeLabel.textContent = 'Readiness';
+    gaugeCrown.textContent = '🛡️';
+    gaugeActiveArc.style.strokeDashoffset = '0';
+    heroTitle.textContent = getLanguage() === 'sw' ? 'Tathmini ya Afya' : 'Child Health Triage';
+    heroDesc.textContent = getLanguage() === 'sw' 
+      ? 'Chagua Kuharisha au Kupumua kuanza tathmini ya haraka kulingana na miongozo ya WHO-IMCI.'
+      : 'Select Diarrhoea or Cough/Breathing below to evaluate urgency under WHO-IMCI guidelines.';
+  } else {
+    updateSpotlightKPIs(session.result);
+  }
 }
 
 function startNewIntake(moduleName) {
   session = {
-    ageInMonths: 14,
+    ageInMonths: session.ageInMonths || 14,
     module: moduleName || 'diarrhoea',
     answers: {},
     stepIndex: 0,
@@ -147,30 +255,29 @@ function startNewIntake(moduleName) {
     result: null
   };
 
-  pillAge.textContent = `${session.ageInMonths}m`;
+  updateHomeMetrics();
   renderChatMessages();
 }
 
 // -------------------------------------------------------------
-// 60-Second Breath Counter (Phone 2 & 3 Integration)
+// Real Breath Counter with Tap-to-Count (Phone 2)
 // -------------------------------------------------------------
 function toggleBreathTimer() {
-  const micBtn = document.getElementById('btn_orb_mic');
-  const orbStatus = document.getElementById('orb_listening_status');
-  const orbQuote = document.getElementById('orb_quote_text');
-
   if (timerRunning) {
     clearInterval(timerInterval);
     timerRunning = false;
-    micBtn.classList.remove('active');
-    orbStatus.textContent = 'Listening...';
-    orbQuote.textContent = 'Breath counter paused. Tap microphone to restart.';
+    btnOrbMic.classList.remove('active');
+    orbListeningStatus.textContent = 'Timer Paused';
+    orbQuoteText.textContent = `Count paused at ${breathCount} breaths. Tap mic to restart 60s count.`;
     return;
   }
 
   timerRunning = true;
-  micBtn.classList.add('active');
-  orbStatus.textContent = 'Counting Breaths (60s)...';
+  breathCount = 0;
+  orbLiveCount.textContent = '0';
+  orbOverlay.style.display = 'flex';
+  btnOrbMic.classList.add('active');
+  orbListeningStatus.textContent = 'Counting Breaths (60s)...';
 
   const durationSecs = 60;
   const targetEndTime = Date.now() + durationSecs * 1000;
@@ -178,28 +285,52 @@ function toggleBreathTimer() {
   timerInterval = setInterval(() => {
     const remainingMs = targetEndTime - Date.now();
     const secs = Math.max(0, Math.ceil(remainingMs / 1000));
-    orbQuote.textContent = `Watch child's chest. ${secs} seconds remaining...`;
+    orbQuoteText.textContent = `Watch child's chest. ${secs}s remaining — Tap sphere on every breath!`;
 
     if (secs <= 0) {
       clearInterval(timerInterval);
       timerRunning = false;
-      micBtn.classList.remove('active');
-      orbStatus.textContent = 'Completed (60s)';
-      orbQuote.textContent = 'Breaths counted! Enter the count in Advisor Chat.';
+      btnOrbMic.classList.remove('active');
+      
+      const ageCheck = classifyAge(session.ageInMonths);
+      const band = ageCheck.ageBand;
+      let threshold = 40;
+      if (band === 'young_infant') threshold = 60;
+      else if (band === 'infant') threshold = 50;
+
+      const isFast = breathCount >= threshold;
+      orbListeningStatus.textContent = isFast ? 'FAST BREATHING DETECTED' : 'NORMAL BREATHING';
+      orbListeningStatus.style.color = isFast ? 'var(--accent-coral)' : 'var(--triage-green-text)';
+      orbQuoteText.textContent = `Counted: ${breathCount} bpm (Threshold for ${session.ageInMonths}m is ≥${threshold} bpm). Tap arrow to send to triage.`;
     }
   }, 250);
 }
 
+function registerBreathTap() {
+  if (!timerRunning) return;
+  breathCount++;
+  orbLiveCount.textContent = breathCount;
+  orbVisual.classList.add('pulse');
+  setTimeout(() => orbVisual.classList.remove('pulse'), 200);
+}
+
 // -------------------------------------------------------------
-// Phone 3: Conversational Advisor Chat Engine
+// Real Conversational Advisor Chat Engine (Phone 3)
 // -------------------------------------------------------------
 function renderChatMessages() {
   chatContainer.innerHTML = '';
 
-  // 1. Initial User Intake Bubble
-  addUserBubble(`Hello Advisor. My child is ${session.ageInMonths} months old. I need guidance on ${session.module === 'diarrhoea' ? 'diarrhoea symptoms' : 'cough and breathing'}.`);
+  const ageText = `${session.ageInMonths} ${getLanguage() === 'sw' ? 'miezi' : 'months'}`;
+  const moduleName = session.module === 'diarrhoea' 
+    ? (getLanguage() === 'sw' ? 'kuharisha' : 'diarrhoea') 
+    : (getLanguage() === 'sw' ? 'kupumua / kikohozi' : 'breathing / cough');
 
-  // 2. Advisor Welcome & Protocol Bubble
+  // 1. User Speech Bubble
+  addUserBubble(getLanguage() === 'sw' 
+    ? `Habari Mshauri. Mtoto wangu ana umri wa ${ageText}. Nahitaji tathmini ya ${moduleName}.`
+    : `Hello Advisor. My child is ${ageText} old. I need evaluation for ${moduleName}.`);
+
+  // 2. Advisor Protocol Notice Bubble
   addBotBubble(t('disclaimer_text') || 'Evaluating symptoms under Kenya WHO-IMCI triage guidelines.');
 
   // 3. Question Evaluation Bubble
@@ -209,7 +340,6 @@ function renderChatMessages() {
     renderResultBubble(session.result);
   }
 
-  // Scroll to bottom
   chatContainer.scrollTop = chatContainer.scrollHeight;
 }
 
@@ -240,9 +370,8 @@ function getQuestionsQueue() {
       { id: 'duration_days', type: 'number', category: 'diarrhoea' },
       { id: 'blood_in_stool', type: 'yes_no', category: 'diarrhoea' },
       { id: 'sunken_eyes', type: 'yes_no', category: 'diarrhoea' },
-      { id: 'drinks_eagerly_thirsty', type: 'yes_no', category: 'diarrhoea' },
-      { id: 'drinks_poorly_or_unable', type: 'yes_no', category: 'diarrhoea' },
-      { id: 'skin_pinch_slow', type: 'yes_no', category: 'diarrhoea' }
+      { id: 'drink_test', type: 'drink_choice', category: 'diarrhoea' },
+      { id: 'skin_pinch', type: 'pinch_choice', category: 'diarrhoea' }
     );
   } else {
     queue.push(
@@ -259,21 +388,18 @@ function renderCurrentQuestionStep() {
   const queue = getQuestionsQueue();
 
   if (session.stepIndex >= queue.length) {
-    // Finished all questions -> Run real triage
+    // Run real triage logic
     session.result = runTriage(session.module, session.ageInMonths, session.answers);
     session.isComplete = true;
-    updateSpotlightKPIs(session.result);
+    updateHomeMetrics();
     renderResultBubble(session.result);
     return;
   }
 
   const q = queue[session.stepIndex];
-
-  // Advisor Question Prompt Bubble
   const questionText = t(`q_${q.id}`) || `Is there ${q.id.replace(/_/g, ' ')}?`;
   addBotBubble(questionText);
 
-  // Interactive Card
   const card = document.createElement('div');
   card.className = 'interactive-chat-card';
 
@@ -288,11 +414,68 @@ function renderCurrentQuestionStep() {
         <button class="btn-chat-choice" id="btn_ans_no">No / Hapana</button>
       </div>
     `;
-
     chatContainer.appendChild(card);
 
     card.querySelector('#btn_ans_yes').addEventListener('click', () => handleAnswer(q.id, true));
     card.querySelector('#btn_ans_no').addEventListener('click', () => handleAnswer(q.id, false));
+  } else if (q.type === 'drink_choice') {
+    card.innerHTML = `
+      <div class="chat-card-header">
+        <span class="chat-card-title">Drink Test Observation</span>
+        <span style="font-size: 0.72rem; color: var(--accent-peach);">Step ${session.stepIndex + 1} of ${queue.length}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+        <button class="btn-chat-choice" id="btn_drink_normal">Drinks normally / Kunywa kawaida</button>
+        <button class="btn-chat-choice" id="btn_drink_thirsty">Thirsty / eager to drink (Kiu kali)</button>
+        <button class="btn-chat-choice" id="btn_drink_poor">Unable to drink / poorly (Hawezi kunywa)</button>
+      </div>
+    `;
+    chatContainer.appendChild(card);
+
+    card.querySelector('#btn_drink_normal').addEventListener('click', () => {
+      session.answers['drinks_eagerly_thirsty'] = false;
+      session.answers['drinks_poorly_or_unable'] = false;
+      handleAnswer('drink_test', 'normal');
+    });
+    card.querySelector('#btn_drink_thirsty').addEventListener('click', () => {
+      session.answers['drinks_eagerly_thirsty'] = true;
+      session.answers['drinks_poorly_or_unable'] = false;
+      handleAnswer('drink_test', 'thirsty');
+    });
+    card.querySelector('#btn_drink_poor').addEventListener('click', () => {
+      session.answers['drinks_eagerly_thirsty'] = false;
+      session.answers['drinks_poorly_or_unable'] = true;
+      handleAnswer('drink_test', 'poor');
+    });
+  } else if (q.type === 'pinch_choice') {
+    card.innerHTML = `
+      <div class="chat-card-header">
+        <span class="chat-card-title">Skin Pinch Go Back Test</span>
+        <span style="font-size: 0.72rem; color: var(--accent-peach);">Step ${session.stepIndex + 1} of ${queue.length}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+        <button class="btn-chat-choice" id="btn_pinch_immediate">Goes back immediately (< 1s)</button>
+        <button class="btn-chat-choice" id="btn_pinch_slow">Goes back slowly (1-2s / Polepole)</button>
+        <button class="btn-chat-choice" id="btn_pinch_veryslow">Goes back very slowly (> 2s / Polepole sana)</button>
+      </div>
+    `;
+    chatContainer.appendChild(card);
+
+    card.querySelector('#btn_pinch_immediate').addEventListener('click', () => {
+      session.answers['skin_pinch_slow'] = false;
+      session.answers['skin_pinch_very_slow'] = false;
+      handleAnswer('skin_pinch', 'immediate');
+    });
+    card.querySelector('#btn_pinch_slow').addEventListener('click', () => {
+      session.answers['skin_pinch_slow'] = true;
+      session.answers['skin_pinch_very_slow'] = false;
+      handleAnswer('skin_pinch', 'slow');
+    });
+    card.querySelector('#btn_pinch_veryslow').addEventListener('click', () => {
+      session.answers['skin_pinch_slow'] = false;
+      session.answers['skin_pinch_very_slow'] = true;
+      handleAnswer('skin_pinch', 'very_slow');
+    });
   } else if (q.type === 'number') {
     card.innerHTML = `
       <div class="chat-card-header">
@@ -302,22 +485,26 @@ function renderCurrentQuestionStep() {
       <input type="range" id="input_days_slider" min="1" max="21" value="2" style="width: 100%;">
       <button class="btn-warm-action" id="btn_confirm_days" style="margin-top: 0.5rem;">Confirm Days</button>
     `;
-
     chatContainer.appendChild(card);
 
     const slider = card.querySelector('#input_days_slider');
     const preview = card.querySelector('#val_days_preview');
     slider.addEventListener('input', (e) => {
-      preview.textContent = `${e.target.value} days`;
+      preview.textContent = `${e.target.value} ${getLanguage() === 'sw' ? 'siku' : 'days'}`;
     });
 
     card.querySelector('#btn_confirm_days').addEventListener('click', () => {
       handleAnswer(q.id, parseFloat(slider.value));
     });
   } else if (q.type === 'counter') {
+    const ageCheck = classifyAge(session.ageInMonths);
+    let threshold = 40;
+    if (ageCheck.ageBand === 'young_infant') threshold = 60;
+    else if (ageCheck.ageBand === 'infant') threshold = 50;
+
     card.innerHTML = `
       <div class="chat-card-header">
-        <span class="chat-card-title">60s Respiratory Count</span>
+        <span class="chat-card-title">Respiratory Rate (${session.ageInMonths}m Cutoff: ≥${threshold} bpm)</span>
         <span class="chat-card-val" id="val_breaths_preview">38 bpm</span>
       </div>
       <div class="mini-bar-chart">
@@ -326,14 +513,14 @@ function renderCurrentQuestionStep() {
         <div class="chart-bar-col"><div class="bar-pill" style="height: 40%;"></div><span class="bar-label">Wed</span></div>
         <div class="chart-bar-col"><div class="bar-pill" style="height: 50%;"></div><span class="bar-label">Thu</span></div>
         <div class="chart-bar-col"><div class="bar-pill" style="height: 42%;"></div><span class="bar-label">Fri</span></div>
-        <div class="chart-bar-col"><div class="bar-pill highlight" style="height: 65%;"></div><span class="bar-label">Now</span></div>
+        <div class="chart-bar-col"><div class="bar-pill highlight" style="height: 65%;"></div><span class="bar-label">Count</span></div>
       </div>
       <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
         <input type="number" id="input_num_breaths" value="38" min="10" max="120" class="frosted-input" style="flex: 1; text-align: center; font-weight: 700;">
         <button class="btn-warm-action" id="btn_confirm_breaths" style="flex: 1;">Save Count</button>
       </div>
+      <button class="btn-chat-choice" id="btn_open_3d_timer" style="margin-top: 0.4rem; width: 100%;">🎙️ Open 60s 3D Breath Counter</button>
     `;
-
     chatContainer.appendChild(card);
 
     const inputBpm = card.querySelector('#input_num_breaths');
@@ -344,6 +531,10 @@ function renderCurrentQuestionStep() {
 
     card.querySelector('#btn_confirm_breaths').addEventListener('click', () => {
       handleAnswer(q.id, parseInt(inputBpm.value, 10) || 38);
+    });
+
+    card.querySelector('#btn_open_3d_timer').addEventListener('click', () => {
+      switchView(VIEWS.ORB);
     });
   }
 }
@@ -359,7 +550,7 @@ function handleAnswer(key, val) {
   if (dangerCheck.hasDangerSigns) {
     session.result = runTriage(session.module, session.ageInMonths, session.answers);
     session.isComplete = true;
-    updateSpotlightKPIs(session.result);
+    updateHomeMetrics();
   }
 
   renderChatMessages();
@@ -372,15 +563,21 @@ function handleChatSubmit() {
 
   addUserBubble(text);
 
-  // Simple intent routing
-  if (text.toLowerCase().includes('diarrhoea') || text.toLowerCase().includes('kuharisha')) {
+  const lower = text.toLowerCase();
+  if (lower.includes('diarrhoea') || lower.includes('kuharisha')) {
     startNewIntake('diarrhoea');
-  } else if (text.toLowerCase().includes('breath') || text.toLowerCase().includes('pumzi') || text.toLowerCase().includes('cough')) {
+  } else if (lower.includes('breath') || lower.includes('pumzi') || lower.includes('cough') || lower.includes('kikohozi')) {
     startNewIntake('breathing');
-  } else if (text.toLowerCase().includes('orb') || text.toLowerCase().includes('timer')) {
+  } else if (lower.includes('orb') || lower.includes('timer') || lower.includes('kaunta')) {
     switchView(VIEWS.ORB);
+  } else if (lower.includes('swahili') || lower.includes('kiswahili')) {
+    setLanguage('sw');
+    toggleLanguage();
+  } else if (lower.includes('english')) {
+    setLanguage('en');
+    toggleLanguage();
   } else {
-    addBotBubble("I'm ready. Let's continue through the triage evaluation cards.");
+    addBotBubble("Tafadhali chagua jibu kwenye kadi hapa chini au tumia vifungo kuanza tathmini.");
   }
 }
 
@@ -393,15 +590,15 @@ function renderResultBubble(res) {
   let action = t(`result_${res.tier.toLowerCase()}_action`);
 
   card.innerHTML = `
-    <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">
+    <div style="font-size: 1.6rem; margin-bottom: 0.25rem;">
       ${res.tier === 'RED' ? '🚨' : res.tier === 'YELLOW' ? '⚠️' : '🏠'}
     </div>
     <div class="result-title-text">${title}</div>
-    <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.25rem;">${desc}</div>
+    <div style="font-size: 0.82rem; color: var(--text-dim); margin-top: 0.25rem;">${desc}</div>
     <div class="result-action-pill">${action}</div>
   `;
 
-  // Render Dosing if present (only on GREEN)
+  // Render Dosing if present (strictly only on GREEN per Rule 4)
   if (res.dosing) {
     const dosingBox = document.createElement('div');
     dosingBox.style.cssText = 'background: rgba(0,0,0,0.3); border-radius: 12px; padding: 0.75rem; text-align: left; width: 100%; margin-top: 0.5rem;';
@@ -411,7 +608,11 @@ function renderResultBubble(res) {
       dosingHtml += `<div style="font-size: 0.72rem; color: #fff;">• Zinc: ${res.dosing.zinc.dose_mg_per_day}mg once daily for ${res.dosing.zinc.duration_days} days.</div>`;
     }
     if (res.dosing.ors) {
-      dosingHtml += `<div style="font-size: 0.72rem; color: #fff;">• ORS: ${res.dosing.ors.min_ml_per_stool}-${res.dosing.ors.max_ml_per_stool}mL after each stool.</div>`;
+      if (res.dosing.ors.guidance === 'continue_breastfeeding_primary') {
+        dosingHtml += `<div style="font-size: 0.72rem; color: #fff;">• ORS: Continue frequent breastfeeding as primary fluid.</div>`;
+      } else {
+        dosingHtml += `<div style="font-size: 0.72rem; color: #fff;">• ORS: Give ${res.dosing.ors.min_ml_per_stool}-${res.dosing.ors.max_ml_per_stool}mL after each loose stool.</div>`;
+      }
     }
     dosingBox.innerHTML = dosingHtml;
     card.appendChild(dosingBox);
@@ -422,12 +623,13 @@ function renderResultBubble(res) {
     const precautionsBox = document.createElement('div');
     precautionsBox.style.cssText = 'background: rgba(0,0,0,0.25); border-radius: 12px; padding: 0.65rem; text-align: left; width: 100%; margin-top: 0.35rem; font-size: 0.7rem; color: var(--text-dim);';
     precautionsBox.innerHTML = `
-      <strong style="color: var(--accent-peach);">Seek Care Immediately If:</strong>
+      <strong style="color: var(--accent-peach);">${t('return_immediately_title') || 'Seek Care Immediately If:'}</strong>
       <ul style="padding-left: 1rem; margin-top: 0.2rem;">
-        <li>Cannot drink or breastfeed</li>
-        <li>Vomits everything</li>
-        <li>Develops fast or difficult breathing</li>
-        <li>Blood in stool or worsening fever</li>
+        <li>${t('return_sign_unable_drink')}</li>
+        <li>${t('return_sign_vomits_everything')}</li>
+        <li>${t('return_sign_breathing')}</li>
+        <li>${t('return_sign_blood_stool')}</li>
+        <li>${t('return_sign_fever_worse')}</li>
       </ul>
     `;
     card.appendChild(precautionsBox);
@@ -436,7 +638,7 @@ function renderResultBubble(res) {
   const btnReset = document.createElement('button');
   btnReset.className = 'btn-warm-action';
   btnReset.style.marginTop = '0.5rem';
-  btnReset.textContent = 'Start New Assessment';
+  btnReset.textContent = getLanguage() === 'sw' ? 'Anza Tathmini Mpya' : 'Start New Assessment';
   btnReset.addEventListener('click', () => {
     startNewIntake('diarrhoea');
   });
@@ -450,21 +652,39 @@ function updateSpotlightKPIs(result) {
 
   if (result.tier === 'GREEN') {
     pillTier.textContent = 'Safe';
-    pillReadiness.textContent = '87%';
-    gaugeNumber.textContent = '87';
-    gaugeLabel.textContent = 'Safe Home Care';
+    gaugeNumber.textContent = '100';
+    gaugeLabel.textContent = 'Safe / Home';
+    gaugeCrown.textContent = '🏠';
+    gaugeActiveArc.style.strokeDashoffset = '0';
+    gaugeActiveArc.style.stroke = 'var(--triage-green)';
+    heroTitle.textContent = getLanguage() === 'sw' ? 'Huduma ya Nyumbani' : 'Safe Home Care';
+    heroDesc.textContent = getLanguage() === 'sw' 
+      ? 'Hakuna dalili za hatari. Endelea na dawa ya Zinc na maji ya ORS nyumbani.'
+      : 'No dehydration or danger signs. Manage safely at home with Zinc and ORS fluids.';
   } else if (result.tier === 'YELLOW') {
-    pillTier.textContent = 'Care Today';
-    pillReadiness.textContent = '54%';
-    gaugeNumber.textContent = '54';
-    gaugeLabel.textContent = 'Clinic Today';
+    pillTier.textContent = 'Clinic';
+    gaugeNumber.textContent = '50';
+    gaugeLabel.textContent = 'Care Today';
+    gaugeCrown.textContent = '⚠️';
+    gaugeActiveArc.style.strokeDashoffset = '110';
+    gaugeActiveArc.style.stroke = 'var(--triage-yellow)';
+    heroTitle.textContent = getLanguage() === 'sw' ? 'Tafuta Matibabu Leo' : 'Seek Care Today';
+    heroDesc.textContent = getLanguage() === 'sw'
+      ? 'Dalili za upungufu wa maji au maambukizi zimeonekana. Mpeleke mtoto zahanati leo.'
+      : 'Moderate dehydration or fast breathing detected. Take child to health facility today.';
   } else {
     pillTier.textContent = 'Emergency';
-    pillReadiness.textContent = '12%';
-    gaugeNumber.textContent = '12';
+    gaugeNumber.textContent = '15';
     gaugeLabel.textContent = 'Hospital Now';
+    gaugeCrown.textContent = '🚨';
+    gaugeActiveArc.style.strokeDashoffset = '180';
+    gaugeActiveArc.style.stroke = 'var(--triage-red)';
+    heroTitle.textContent = getLanguage() === 'sw' ? 'Dharura Sasa' : 'Emergency Hospital Care';
+    heroDesc.textContent = getLanguage() === 'sw'
+      ? 'Dalili hatari zimepatikana. Mpeleke mtoto hospitali ya dharura mara moja bila kukawia.'
+      : 'General danger signs or severe condition detected. Seek emergency hospital care immediately.';
   }
 }
 
-// Launch
+// Start
 init();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>LINDA - Caregiver Health & Triage Advisor</title>
-  <link rel="stylesheet" href="./app.css?v=3">
+  <link rel="stylesheet" href="./app.css?v=4">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#5c3b46">
 </head>
@@ -29,16 +29,26 @@
         <div class="user-profile">
           <img src="./assets/avatar.jpg" alt="Caregiver profile" class="avatar-img">
           <div class="user-text-info">
-            <span class="greeting-text">Welcome 👋</span>
+            <span class="greeting-text" id="ui_greeting">Welcome 👋</span>
             <span class="user-name-title" id="ui_user_name">Wanjiru (Caregiver)</span>
           </div>
         </div>
 
         <button class="header-btn-circle" id="btn_notification" title="Language & Protocol">
-          <svg style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span style="font-size: 0.78rem; font-weight: 700;" id="label_home_lang">EN</span>
           <span class="notification-dot"></span>
         </button>
       </header>
+
+      <!-- Interactive Child Age Stepper -->
+      <div class="age-stepper-bar">
+        <button class="age-step-btn" id="btn_age_minus" title="Decrease Age">-</button>
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <span style="font-size: 0.85rem; font-weight: 800; color: #fff;" id="age_stepper_display">Child Age: 14 Months</span>
+          <span style="font-size: 0.62rem; color: var(--text-dim);" id="age_band_display">IMCI Band: Child (12–59m)</span>
+        </div>
+        <button class="age-step-btn" id="btn_age_plus" title="Increase Age">+</button>
+      </div>
 
       <!-- Row of 5 Vertical Metric Pill Cards -->
       <div class="metric-pills-row">
@@ -49,13 +59,13 @@
         </div>
         <div class="vertical-metric-pill">
           <div class="pill-icon-circle">🩺</div>
-          <div class="pill-value-text">IMCI</div>
-          <div class="pill-label-text">Protocol</div>
+          <div class="pill-value-text" id="pill_val_cutoff">≥40</div>
+          <div class="pill-label-text">Cutoff</div>
         </div>
         <div class="vertical-metric-pill">
           <div class="pill-icon-circle">🔥</div>
-          <div class="pill-value-text" id="pill_val_readiness">87%</div>
-          <div class="pill-label-text">Safety</div>
+          <div class="pill-value-text" id="pill_val_zinc">20mg</div>
+          <div class="pill-label-text">Zinc Dose</div>
         </div>
         <div class="vertical-metric-pill">
           <div class="pill-icon-circle">🤍</div>
@@ -64,14 +74,14 @@
         </div>
         <div class="vertical-metric-pill">
           <div class="pill-icon-circle">💊</div>
-          <div class="pill-value-text">Home</div>
-          <div class="pill-label-text">Care</div>
+          <div class="pill-value-text" id="pill_val_ors">100-200ml</div>
+          <div class="pill-label-text">ORS Stool</div>
         </div>
       </div>
 
       <!-- Spotlight Header -->
       <div class="section-headline-row">
-        <span class="section-title-text">Spotlight</span>
+        <span class="section-title-text" id="ui_spotlight_title">Spotlight</span>
         <span class="see-all-link" id="btn_see_all_intake">Start Triage ↗</span>
       </div>
 
@@ -91,11 +101,11 @@
               </linearGradient>
             </defs>
             <circle class="gauge-tick-track" cx="80" cy="80" r="68"/>
-            <circle class="gauge-active-arc" cx="80" cy="80" r="68"/>
+            <circle class="gauge-active-arc" id="gauge_active_arc" cx="80" cy="80" r="68"/>
           </svg>
 
           <div class="gauge-center-box">
-            <span class="crown-badge">👑</span>
+            <span class="crown-badge" id="gauge_crown_icon">👑</span>
             <span class="gauge-large-number" id="gauge_main_number">87</span>
             <span class="gauge-unit-label" id="gauge_main_label">Readiness</span>
           </div>
@@ -108,10 +118,10 @@
 
         <!-- Symptom Quick-Launch Pills -->
         <div style="display: flex; gap: 0.5rem; width: 100%; margin-top: 1rem;">
-          <button id="btn_quick_diarrhoea" class="btn-chat-choice" style="flex: 1; background: rgba(255,255,255,0.06); border-radius: 999px;">
+          <button id="btn_quick_diarrhoea" class="btn-chat-choice" style="flex: 1; background: rgba(255,255,255,0.08); border-radius: 999px;">
             💧 Diarrhoea
           </button>
-          <button id="btn_quick_breathing" class="btn-chat-choice" style="flex: 1; background: rgba(255,255,255,0.06); border-radius: 999px;">
+          <button id="btn_quick_breathing" class="btn-chat-choice" style="flex: 1; background: rgba(255,255,255,0.08); border-radius: 999px;">
             🫁 Breathing
           </button>
         </div>
@@ -124,26 +134,31 @@
         <button class="header-btn-circle" id="btn_close_orb">
           <svg style="width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-        <span style="font-size: 1rem; font-weight: 700; color: #fff;" id="ui_advisor_chat_title">Advisor Chat</span>
+        <span style="font-size: 1rem; font-weight: 700; color: #fff;" id="ui_advisor_chat_title">Advisor Breath Counter</span>
         <button class="header-btn-circle" id="btn_orb_settings">
           <svg style="width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
         </button>
       </div>
 
-      <div class="orb-visual-wrapper">
+      <div class="orb-visual-wrapper" id="orb_tap_area" title="Tap while watching child breathe">
         <img src="./assets/orb.jpg" alt="3D Organic Health Sphere" class="orb-image" id="orb_visual_el">
+        <div class="orb-count-overlay" id="orb_count_overlay" style="display: none;">
+          <span style="font-size: 0.68rem; color: var(--accent-peach); text-transform: uppercase;">Breaths Counted</span>
+          <span style="font-size: 1.8rem; font-weight: 800; color: #fff;" id="orb_live_count">0</span>
+          <span style="font-size: 0.6rem; color: var(--text-dim);">Tap orb on each breath</span>
+        </div>
       </div>
 
       <div>
-        <div class="listening-status-text" id="orb_listening_status">Listening...</div>
+        <div class="listening-status-text" id="orb_listening_status">Ready to Count</div>
         <div class="orb-quote-text" id="orb_quote_text">
-          Always listening to your body, guiding you toward better daily balance.
+          Watch your child's chest rise and fall. Tap Start to begin 60-second timer.
         </div>
       </div>
 
       <!-- Breath Timer Controls -->
       <div class="orb-controls-row">
-        <button class="header-btn-circle" id="btn_orb_prev">
+        <button class="header-btn-circle" id="btn_orb_prev" title="Back to Home">
           <svg style="width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
@@ -151,8 +166,8 @@
           <svg style="width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
         </button>
 
-        <button class="header-btn-circle" id="btn_orb_options">
-          <svg style="width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <button class="header-btn-circle" id="btn_orb_options" title="Send to Chat">
+          <svg style="width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
     </div>
@@ -164,7 +179,7 @@
         <button class="header-btn-circle" id="btn_chat_back">
           <svg style="width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <span style="font-size: 1rem; font-weight: 700; color: #fff;">Advisor</span>
+        <span style="font-size: 1rem; font-weight: 700; color: #fff;">Advisor Triage</span>
         <button class="header-btn-circle" id="btn_chat_lang_toggle">
           <span style="font-size: 0.75rem; font-weight: 700;" id="label_lang_active">SW</span>
         </button>
@@ -177,7 +192,7 @@
 
       <!-- Bottom Chat Input Bar -->
       <div class="chat-input-bar">
-        <button class="chat-circle-action-btn" id="btn_chat_add">
+        <button class="chat-circle-action-btn" id="btn_chat_add" title="New Assessment">
           <svg style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
 
@@ -185,7 +200,7 @@
           <input type="text" id="input_chat_text" placeholder="Write to Advisor..." aria-label="Chat input">
         </div>
 
-        <button class="chat-circle-action-btn" id="btn_chat_mic">
+        <button class="chat-circle-action-btn" id="btn_chat_mic" title="Open Breath Timer">
           <svg style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
         </button>
 
