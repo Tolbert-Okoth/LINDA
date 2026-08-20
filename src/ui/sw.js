@@ -1,4 +1,4 @@
-const CACHE_NAME = 'linda-triage-v1';
+const CACHE_NAME = 'linda-triage-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
