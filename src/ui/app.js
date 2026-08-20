@@ -240,17 +240,20 @@ function renderQuestionFlow(queue, answerHandler) {
     btnStartTimer.addEventListener('click', () => {
       btnStartTimer.disabled = true;
       btnStartTimer.textContent = t('timer_counting');
-      let secs = 60;
-      timerSpan.textContent = secs;
+      const durationSecs = 60;
+      const targetEndTime = Date.now() + durationSecs * 1000;
+      timerSpan.textContent = durationSecs;
+
       timerInterval = setInterval(() => {
-        secs--;
+        const remainingMs = targetEndTime - Date.now();
+        const secs = Math.max(0, Math.ceil(remainingMs / 1000));
         timerSpan.textContent = secs;
         if (secs <= 0) {
           clearInterval(timerInterval);
           btnStartTimer.textContent = t('timer_start');
           btnStartTimer.disabled = false;
         }
-      }, 1000);
+      }, 250);
     });
     
     btnNext.addEventListener('click', () => {
