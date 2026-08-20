@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "dashboard:refresh": "node scripts/generate_dashboard_data.js"
+    "dashboard:refresh": "node scripts/generate_dashboard_data.js",
+    "serve": "node scripts/serve.js"
   },
   "keywords": ["imci", "child-health", "triage", "kenya", "offline-first"],
   "author": "",

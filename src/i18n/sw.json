@@ -74,6 +74,7 @@
   "reason_dysentery": "Kuna damu kwenye kinyesi.",
   "reason_persistent_diarrhoea_and_dysentery": "Kuharisha kumekuwepo kwa siku 14 au zaidi, na kuna damu kwenye kinyesi.",
   "reason_no_dehydration": "Hakuna dalili za upungufu wa maji mwilini.",
+  "reason_no_dehydration_signs": "Hakuna dalili za upungufu wa maji mwilini.",
   "reason_severe_pneumonia_or_very_severe_disease": "Dalili zinaonyesha nimonia kali au ugonjwa mkali sana.",
   "reason_pneumonia": "Kupumua haraka kunaonyesha nimonia.",
   "reason_no_pneumonia_cough_or_cold": "Kupumua ni kawaida na hakuna dalili za hatari."

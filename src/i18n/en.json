@@ -74,6 +74,7 @@
   "reason_dysentery": "Blood in the stool.",
   "reason_persistent_diarrhoea_and_dysentery": "Diarrhoea has lasted for 14 days or more, and there is blood in the stool.",
   "reason_no_dehydration": "No signs of dehydration.",
+  "reason_no_dehydration_signs": "No signs of dehydration.",
   "reason_severe_pneumonia_or_very_severe_disease": "Signs suggest severe pneumonia or very severe disease.",
   "reason_pneumonia": "Fast breathing suggests pneumonia.",
   "reason_no_pneumonia_cough_or_cold": "Breathing is normal and there are no danger signs."
