@@ -15,7 +15,7 @@ It classifies clinical urgency into three distinct, non-overridable tiers:
 
 ---
 
-## 📱 User Interfaces
+## User Interfaces
 
 ### 1. Caregiver Client App (`/src/ui/index.html`)
 An ultra-modern, warm glassmorphic mobile web app featuring:
@@ -32,7 +32,7 @@ An operations dashboard for clinicians and program coordinators:
 
 ---
 
-## 🏛️ Medical Safety Invariants (`AGENTS.md`)
+## Medical Safety Invariants (`AGENTS.md`)
 
 1. **Zero Invented Medical Numbers**: All age bands, respiratory cutoffs ($60/50/40\text{ bpm}$), and Zinc ($10/20\text{mg}$) / ORS fluid volumes load exclusively from [`src/data/imci_thresholds.json`](src/data/imci_thresholds.json) derived from [`02_DATA_SOURCES.md`](02_DATA_SOURCES.md).
 2. **RED Tier Cannot Be Overridden**: Once a general danger sign or severe condition is detected, downstream inputs cannot downgrade the result.
@@ -42,7 +42,7 @@ An operations dashboard for clinicians and program coordinators:
 
 ---
 
-## 🧪 Testing & Verification Suite
+## Testing & Verification Suite
 
 The repository contains an exhaustive test suite of **58 tests across 13 suites**:
 
@@ -61,7 +61,7 @@ node --test tests/*.test.js
 
 ---
 
-## 🚀 Quick Start (Local Development)
+## Quick Start (Local Development)
 
 ### Prerequisites
 - Node.js (v18+ recommended)
@@ -83,7 +83,7 @@ node scripts/serve.js
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```
 ├── 00_PROJECT_BRIEF.md         # Project vision, objectives, and scope limits
@@ -132,6 +132,6 @@ node scripts/serve.js
 
 ---
 
-## 📜 License & Clinical Disclaimer
+## License & Clinical Disclaimer
 
 This software is designed as a safety-first pediatric triage aid based on WHO-IMCI guidelines. It is not a substitute for professional clinical judgment. Always seek immediate emergency medical care if a child shows severe danger signs.
