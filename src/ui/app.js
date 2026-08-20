@@ -119,7 +119,15 @@ function init() {
     switchView(VIEWS.CHAT);
   });
 
-  document.getElementById('btn_notification').addEventListener('click', toggleLanguage);
+  // Info & Emergency Protocol Modal
+  const modalInfo = document.getElementById('modal_clinical_info');
+  const btnCloseModal = document.getElementById('btn_close_info_modal');
+  document.getElementById('btn_notification').addEventListener('click', () => {
+    modalInfo.style.display = 'flex';
+  });
+  btnCloseModal.addEventListener('click', () => {
+    modalInfo.style.display = 'none';
+  });
 
   // Phone 2 (Orb Advisor) Triggers
   document.getElementById('btn_close_orb').addEventListener('click', () => switchView(VIEWS.HOME));
