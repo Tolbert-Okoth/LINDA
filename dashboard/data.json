@@ -2,7 +2,7 @@
   "metadata": {
     "appName": "LINDA",
     "version": "1.0-tested",
-    "lastRefreshed": "2026-08-20T05:52:30.049Z",
+    "lastRefreshed": "2026-08-20T06:10:04.853Z",
     "governanceFile": "AGENTS.md",
     "safetyInvariantRule": "Rule 2: RED Cannot Be Overridden",
     "offlineFirstRule": "Rule 5: Client-Side Only / Zero Remote Telemetry"

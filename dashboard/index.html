@@ -8,35 +8,37 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Slim Left Navigation Rail -->
+    <!-- Slim Left Navigation Rail (Vector SVG Icons) -->
     <nav class="nav-rail">
       <div class="rail-top">
-        <div class="brand-icon-btn" title="LINDA Health Core">✚</div>
+        <div class="brand-icon-btn" title="LINDA Health Core">
+          <svg class="icon-lg" viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        </div>
         <div class="rail-menu">
           <button class="rail-btn active" data-tab="tab_overview" title="Operations & Overview">
-            <span>⊞</span>
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           </button>
           <button class="rail-btn" data-tab="tab_build_health" title="Test & Mutation Telemetry">
-            <span>🔬</span>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M10 2v7.31L4.41 18.23A2 2 0 0 0 6 21h12a2 2 0 0 0 1.59-2.77L14 9.31V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><line x1="14" y1="9" x2="10" y2="9"/></svg>
           </button>
           <button class="rail-btn" data-tab="tab_chw_spatial" title="CHW Catchment Simulation">
-            <span>📍</span>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </button>
           <button class="rail-btn" data-tab="tab_clinical_review" title="Clinical Terminology Review">
-            <span>🩺</span>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
           </button>
           <button class="rail-btn" data-tab="tab_governance" title="Governance & Rules">
-            <span>🛡️</span>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </button>
         </div>
       </div>
 
       <div class="rail-bottom">
         <button id="btn_refresh" class="rail-btn" title="Refresh Live Data">
-          <span>🔄</span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
         </button>
         <button class="rail-btn" title="Settings / Architecture">
-          <span>⚙️</span>
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </nav>
@@ -63,13 +65,13 @@
             <span>Protocol: <strong>WHO-IMCI Kenya</strong></span>
           </div>
           <div class="metric-pill">
-            <span>Telemetry: <strong style="color: var(--neon-green);">0% (Offline-First)</strong></span>
+            <span>Telemetry: <strong style="color: var(--muted-green-text);">0% (Offline-First)</strong></span>
           </div>
         </div>
 
         <div class="strip-right">
           <div class="search-box">
-            <span>🔍</span>
+            <svg class="icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="text" placeholder="Search rules, thresholds, tests..." aria-label="Search dashboard">
           </div>
           <div class="user-badge">
@@ -89,7 +91,7 @@
             <h1 class="page-title">Operations & Safety Dashboard</h1>
             <div class="page-subtitle" id="live_date_subtitle">Kenya Child Health Safety & Clinical Triage Telemetry</div>
           </div>
-          <div class="metric-pill" style="padding: 0.4rem 1rem;">
+          <div class="metric-pill" style="padding: 0.35rem 0.85rem;">
             <span>Last Refreshed: <strong id="last_refreshed">Loading...</strong></span>
           </div>
         </div>
@@ -97,7 +99,7 @@
         <!-- Filter Pill Bar -->
         <div class="filter-bar">
           <div class="pill-group">
-            <button class="pill-filter active" data-tab="tab_overview">All Overview <span class="pill-counter" id="badge_all_count">58</span></button>
+            <button class="pill-filter active" data-tab="tab_overview">Overview <span class="pill-counter" id="badge_all_count">58</span></button>
             <button class="pill-filter" data-tab="tab_build_health">Build & Tests <span class="pill-counter">13</span></button>
             <button class="pill-filter" data-tab="tab_chw_spatial">CHW Catchment <span class="pill-counter">Active</span></button>
             <button class="pill-filter" data-tab="tab_clinical_review">Clinical QA <span class="pill-counter">38</span></button>
@@ -106,11 +108,11 @@
 
           <div class="toggle-group">
             <label class="toggle-label">
-              <span>Show safety invariants</span>
+              <span>Safety invariants</span>
               <div class="toggle-switch"></div>
             </label>
             <label class="toggle-label">
-              <span>Simulate alerts</span>
+              <span>Simulated telemetry</span>
               <div class="toggle-switch"></div>
             </label>
           </div>
@@ -125,17 +127,17 @@
           <div class="dash-card">
             <div class="card-header">
               <div class="card-title-group">
-                <span style="font-size: 1.25rem;">🩺</span>
+                <svg class="icon" style="color: var(--muted-slate-text);" viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
                 <div>
                   <div class="card-title">LINDA Triage Core Engine</div>
-                  <div style="font-size: 0.75rem; color: var(--text-muted);">Decoupled Rule-Based Orchestrator (WHO-IMCI Sourced)</div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted);">Decoupled Rule-Based Orchestrator (WHO-IMCI Sourced)</div>
                 </div>
               </div>
-              <span class="card-tag">● VERIFIED GREEN</span>
+              <span class="card-tag">VERIFIED GREEN</span>
             </div>
 
-            <div style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 1rem;">
-              Strict client-side decision trees for under-5 diarrhoea and breathing triage. All thresholds verified by automated boundary and adversarial suites.
+            <div style="font-size: 0.82rem; color: var(--text-dim); margin-bottom: 0.85rem;">
+              Strict client-side decision trees for under-5 diarrhoea and breathing triage. All thresholds verified by automated boundary, combinatorial, and adversarial suites.
             </div>
 
             <!-- Dial Telemetry Row -->
@@ -152,7 +154,7 @@
                     <div class="dial-unit">58 / 58 PASS</div>
                   </div>
                 </div>
-                <span style="font-size: 0.72rem; color: var(--neon-green);">0 Failures across 13 Suites</span>
+                <span style="font-size: 0.7rem; color: var(--muted-green-text);">0 Failures across 13 Suites</span>
               </div>
 
               <div class="telemetry-gauge-card">
@@ -160,19 +162,19 @@
                 <div class="dial-display">
                   <svg viewBox="0 0 36 36" class="circular-chart">
                     <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                    <path class="circle circle-cyan" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="circle circle-slate" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
                   </svg>
                   <div class="dial-value">
                     <div class="dial-number">100%</div>
                     <div class="dial-unit">10/10 KILLED</div>
                   </div>
                 </div>
-                <span style="font-size: 0.72rem; color: var(--neon-cyan);">0 Surviving Safety Defects</span>
+                <span style="font-size: 0.7rem; color: var(--muted-slate-text);">0 Surviving Safety Defects</span>
               </div>
             </div>
 
             <div class="alert-dark-box">
-              <span>🛡️</span>
+              <svg class="icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <div>
                 <strong>Single Source of Truth Active:</strong> Zero hardcoded numeric constants in <code>/src/logic/*.js</code>. All thresholds loaded dynamically from <code>imci_thresholds.json</code>.
               </div>
@@ -183,45 +185,45 @@
           <div class="dash-card">
             <div class="card-header">
               <div class="card-title">Combinatorial Coverage</div>
-              <span class="status-badge-neon badge-green">EXHAUSTIVE</span>
+              <span class="status-badge-dull badge-green">EXHAUSTIVE</span>
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem;">
-              <div style="background: rgba(0,0,0,0.25); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Diarrhoea Binary Matrix</div>
-                <div style="font-size: 1.25rem; font-weight: 800; color: #fff;">1,536 Combinations</div>
-                <div style="font-size: 0.7rem; color: var(--neon-green);">512 states × 3 Age Bands (100% Pass)</div>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.25rem;">
+              <div style="background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Diarrhoea Binary Matrix</div>
+                <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-pure);">1,536 Combinations</div>
+                <div style="font-size: 0.68rem; color: var(--muted-green-text);">512 states × 3 Age Bands (100% Pass)</div>
               </div>
 
-              <div style="background: rgba(0,0,0,0.25); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Diarrhoea 3-State Clinical Matrix</div>
-                <div style="font-size: 1.25rem; font-weight: 800; color: #fff;">648 Clinical Encounters</div>
-                <div style="font-size: 0.7rem; color: var(--neon-green);">3 Condition × 3 Drink × 3 Pinch (100% Pass)</div>
+              <div style="background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Diarrhoea 3-State Clinical Matrix</div>
+                <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-pure);">648 Clinical Encounters</div>
+                <div style="font-size: 0.68rem; color: var(--muted-green-text);">3 Condition × 3 Drink × 3 Pinch (100% Pass)</div>
               </div>
 
-              <div style="background: rgba(0,0,0,0.25); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Breathing Cutoff Matrix</div>
-                <div style="font-size: 1.25rem; font-weight: 800; color: #fff;">60 Parameter States</div>
-                <div style="font-size: 0.7rem; color: var(--neon-green);">Young Infant vs Child Rules Verified</div>
+              <div style="background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Breathing Cutoff Matrix</div>
+                <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-pure);">60 Parameter States</div>
+                <div style="font-size: 0.68rem; color: var(--muted-green-text);">Young Infant vs Child Rules Verified</div>
               </div>
 
-              <div style="background: rgba(0,0,0,0.25); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Random Property Fuzzing</div>
-                <div style="font-size: 1.25rem; font-weight: 800; color: #fff;">1,000 Invariant Runs</div>
-                <div style="font-size: 0.7rem; color: var(--neon-green);">Zero RED/Dosing Leaks</div>
+              <div style="background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Random Property Fuzzing</div>
+                <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-pure);">1,000 Invariant Runs</div>
+                <div style="font-size: 0.68rem; color: var(--muted-green-text);">Zero RED/Dosing Leaks</div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Phase Progress Matrix -->
-        <div class="dash-card" style="margin-bottom: 1.75rem;">
+        <div class="dash-card" style="margin-bottom: 1.5rem;">
           <div class="card-header">
             <div class="card-title-group">
-              <span style="font-size: 1.25rem;">📋</span>
+              <svg class="icon" style="color: var(--muted-slate-text);" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               <div class="card-title">Engineering Build Phases (01_TODO.md)</div>
             </div>
-            <span class="status-badge-neon badge-green">100% SHIPPED</span>
+            <span class="status-badge-dull badge-green">100% SHIPPED</span>
           </div>
           <div id="engineering_phases_list" class="phase-matrix-grid"></div>
         </div>
@@ -230,10 +232,10 @@
         <div class="dash-card">
           <div class="card-header">
             <div class="card-title-group">
-              <span style="font-size: 1.25rem;">🚀</span>
+              <svg class="icon" style="color: var(--muted-slate-text);" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               <div class="card-title">Post-Build Verification & Pilot Roadmap (POST_BUILD_TODO.md)</div>
             </div>
-            <span class="status-badge-neon badge-amber">PHASE A ACTIVE</span>
+            <span class="status-badge-dull badge-amber">PHASE A ACTIVE</span>
           </div>
           <div id="post_build_phases_list" class="phase-matrix-grid"></div>
         </div>
@@ -241,10 +243,10 @@
 
       <!-- TAB 2: BUILD & TEST HEALTH -->
       <section id="tab_build_health" class="tab-pane">
-        <div class="dash-card" style="margin-bottom: 1.75rem;">
+        <div class="dash-card" style="margin-bottom: 1.5rem;">
           <div class="card-header">
             <div class="card-title">Mutation Sensitivity Log (docs/MUTATION_TESTING_LOG.md)</div>
-            <span class="status-badge-neon badge-green">100% CATCH RATE</span>
+            <span class="status-badge-dull badge-green">100% CATCH RATE</span>
           </div>
           <div class="dark-table-container">
             <table class="dark-table">
@@ -268,10 +270,10 @@
         <div class="dash-card" style="margin-bottom: 1.5rem;">
           <div class="card-header">
             <div class="card-title">Community Catchment Spatial Telemetry (Prototype)</div>
-            <span class="status-badge-neon badge-amber">PROTOTYPE MOCKUP</span>
+            <span class="status-badge-dull badge-amber">PROTOTYPE MOCKUP</span>
           </div>
 
-          <!-- Dark Spatial Simulation Canvas -->
+          <!-- Spatial Simulation Canvas -->
           <div class="map-canvas-container">
             <div class="map-grid-overlay"></div>
 
@@ -279,24 +281,24 @@
             <div class="floating-telemetry-box">
               <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
-                  <div style="font-weight: 800; font-size: 1.1rem; color: #fff;">CHW-HUB-04 <span class="status-badge-neon badge-green">ACTIVE</span></div>
-                  <div style="font-size: 0.72rem; color: var(--text-muted);">Kisumu Central / Sub-County Catchment A</div>
+                  <div style="font-weight: 700; font-size: 1rem; color: var(--text-pure);">CHW-HUB-04 <span class="status-badge-dull badge-green">ACTIVE</span></div>
+                  <div style="font-size: 0.7rem; color: var(--text-muted);">Kisumu Central / Sub-County Catchment A</div>
                 </div>
-                <span style="font-size: 1.25rem;">🚑</span>
+                <svg class="icon" style="color: var(--muted-slate-text);" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
               </div>
 
-              <div style="margin-top: 0.75rem; font-size: 0.75rem; color: var(--text-dim);">
+              <div style="margin-top: 0.65rem; font-size: 0.72rem; color: var(--text-dim);">
                 <div>Active Referrals: <strong>3 Patients Today</strong></div>
-                <div style="margin-top: 0.25rem;">Est. Transit to Sub-County Hospital: <strong>18 mins</strong></div>
+                <div style="margin-top: 0.2rem;">Est. Transit to Sub-County Hospital: <strong>18 mins</strong></div>
               </div>
 
-              <div style="margin-top: 0.75rem; background: rgba(255,255,255,0.04); padding: 0.6rem; border-radius: 8px;">
-                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted);">
+              <div style="margin-top: 0.65rem; background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-muted);">
                   <span>Emergency Bed Capacity</span>
-                  <span style="color: var(--neon-green);">84% Available</span>
+                  <span style="color: var(--muted-green-text);">84% Available</span>
                 </div>
-                <div style="height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; margin-top: 0.35rem;">
-                  <div style="width: 84%; height: 100%; background: var(--neon-green); border-radius: 99px;"></div>
+                <div style="height: 4px; background: rgba(255,255,255,0.06); border-radius: 99px; margin-top: 0.3rem;">
+                  <div style="width: 84%; height: 100%; background: var(--muted-green); border-radius: 99px;"></div>
                 </div>
               </div>
             </div>
@@ -305,7 +307,7 @@
             <div class="floating-compass-box">
               <div class="compass-inner">
                 <span>N</span>
-                <span style="font-size: 0.9rem; color: #fff;">342°</span>
+                <span style="font-size: 0.85rem; color: var(--text-pure);">342°</span>
                 <span style="font-size: 0.55rem; color: var(--text-muted);">SECTOR</span>
               </div>
             </div>
@@ -313,30 +315,30 @@
             <!-- Hub 1: Hospital -->
             <div class="spatial-hub" style="top: 45%; left: 52%;">
               <div class="hub-pulse">
-                <span class="hub-icon">🏥</span>
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
               </div>
               <div class="hub-label">Sub-County Referral Hospital</div>
             </div>
 
             <!-- Hub 2: Health Centre -->
             <div class="spatial-hub" style="top: 25%; left: 25%;">
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.6); display: flex; align-items: center; justify-content: center;">
-                <span>🩺</span>
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--muted-amber-bg); border: 1px solid var(--muted-amber); display: flex; align-items: center; justify-content: center;">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
               </div>
               <div class="hub-label">Dispensary Level 2</div>
             </div>
 
             <!-- Hub 3: CHW Household Cluster -->
             <div class="spatial-hub" style="bottom: 20%; right: 30%;">
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.6); display: flex; align-items: center; justify-content: center;">
-                <span>🏠</span>
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--muted-green-bg); border: 1px solid var(--muted-green); display: flex; align-items: center; justify-content: center;">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
               </div>
               <div class="hub-label">Community Health Unit A</div>
             </div>
           </div>
 
           <div class="alert-dark-box">
-            <span>⚠️</span>
+            <svg class="icon-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <div>
               <strong>Rule 5 Governance Compliance:</strong> In accordance with <code>AGENTS.md</code>, LINDA runs 100% client-side with zero remote telemetry or tracking. This spatial simulation demonstrates potential future opt-in CHW coordination (Phase D). No patient data is transmitted.
             </div>
@@ -346,10 +348,10 @@
 
       <!-- TAB 4: CLINICAL & PILOT REVIEW -->
       <section id="tab_clinical_review" class="tab-pane">
-        <div class="dash-card" style="margin-bottom: 1.75rem;">
+        <div class="dash-card" style="margin-bottom: 1.5rem;">
           <div class="card-header">
             <div class="card-title">Swahili Clinical Terminology Review Sheet</div>
-            <span class="status-badge-neon badge-amber">READY FOR CLINICIAN</span>
+            <span class="status-badge-dull badge-amber">READY FOR CLINICIAN</span>
           </div>
           <div id="clinical_review_content"></div>
         </div>
@@ -357,7 +359,7 @@
         <div class="dash-card">
           <div class="card-header">
             <div class="card-title">Caregiver Usability Testing Sessions</div>
-            <span class="status-badge-neon badge-amber">TARGET: 5–8 SESSIONS</span>
+            <span class="status-badge-dull badge-amber">TARGET: 5–8 SESSIONS</span>
           </div>
           <div id="usability_testing_content"></div>
         </div>
@@ -368,31 +370,31 @@
         <div class="dash-card">
           <div class="card-header">
             <div class="card-title">AGENTS.md Governance Invariants</div>
-            <span class="status-badge-neon badge-green">STRICT ENFORCEMENT</span>
+            <span class="status-badge-dull badge-green">STRICT ENFORCEMENT</span>
           </div>
 
-          <div class="phase-matrix-grid" style="margin-top: 1rem;">
+          <div class="phase-matrix-grid" style="margin-top: 0.75rem;">
             <div class="phase-cell">
-              <strong style="color: var(--neon-cyan);">Rule 1: No Invented Numbers</strong>
-              <p style="font-size: 0.82rem; color: var(--text-dim);">
+              <strong style="color: var(--text-pure);">Rule 1: No Invented Numbers</strong>
+              <p style="font-size: 0.8rem; color: var(--text-dim);">
                 Every threshold and dosing metric derives strictly from <code>02_DATA_SOURCES.md</code>. Automated code audits fail CI if any numeric literal is hardcoded.
               </p>
             </div>
             <div class="phase-cell">
-              <strong style="color: var(--neon-red);">Rule 2: RED Cannot Be Overridden</strong>
-              <p style="font-size: 0.82rem; color: var(--text-dim);">
+              <strong style="color: var(--muted-red-text);">Rule 2: RED Cannot Be Overridden</strong>
+              <p style="font-size: 0.8rem; color: var(--text-dim);">
                 General danger signs and severe condition checks short-circuit to RED. No downstream input can ever downgrade urgency.
               </p>
             </div>
             <div class="phase-cell">
-              <strong style="color: var(--neon-amber);">Rule 3: Triage Language Only</strong>
-              <p style="font-size: 0.82rem; color: var(--text-dim);">
+              <strong style="color: var(--muted-amber-text);">Rule 3: Triage Language Only</strong>
+              <p style="font-size: 0.8rem; color: var(--text-dim);">
                 No diagnostic declarations. Urgency copy phrased strictly as care timeline recommendation (emergency now, today, home care).
               </p>
             </div>
             <div class="phase-cell">
-              <strong style="color: var(--neon-green);">Rule 4: Dosing Gated to GREEN</strong>
-              <p style="font-size: 0.82rem; color: var(--text-dim);">
+              <strong style="color: var(--muted-green-text);">Rule 4: Dosing Gated to GREEN</strong>
+              <p style="font-size: 0.8rem; color: var(--text-dim);">
                 Zinc and ORS dosing only shown for GREEN tier diarrhoea. YELLOW and RED results strictly display no home management dosing.
               </p>
             </div>

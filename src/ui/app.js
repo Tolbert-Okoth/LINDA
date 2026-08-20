@@ -301,17 +301,17 @@ function renderResult() {
   banner.classList.add(triageResult.tier); // RED, YELLOW, GREEN
   
   if (triageResult.tier === 'RED') {
-    icon.textContent = '🚨';
+    icon.innerHTML = '<svg class="icon-result" viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
     title.textContent = t('result_red_title');
     desc.textContent = t('result_red_desc');
     action.textContent = t('result_red_action');
   } else if (triageResult.tier === 'YELLOW') {
-    icon.textContent = '⚠️';
+    icon.innerHTML = '<svg class="icon-result" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
     title.textContent = t('result_yellow_title');
     desc.textContent = t('result_yellow_desc');
     action.textContent = t('result_yellow_action');
   } else if (triageResult.tier === 'GREEN') {
-    icon.textContent = '🏠';
+    icon.innerHTML = '<svg class="icon-result" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
     title.textContent = t('result_green_title');
     desc.textContent = t('result_green_desc');
     action.textContent = t('result_green_action');

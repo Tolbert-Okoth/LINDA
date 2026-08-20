@@ -57,17 +57,17 @@ function renderPhaseMatrix(containerId, phases) {
 
     cell.innerHTML = `
       <div class="phase-header-row">
-        <strong style="font-size: 0.95rem; color: #fff;">${phase.name}</strong>
-        <span class="status-badge-neon ${isDone ? 'badge-green' : 'badge-amber'}">
+        <strong style="font-size: 0.9rem; color: var(--text-pure);">${phase.name}</strong>
+        <span class="status-badge-dull ${isDone ? 'badge-green' : 'badge-amber'}">
           ${isDone ? 'COMPLETED' : `${phase.completed}/${phase.total} TASKS`}
         </span>
       </div>
       <div class="phase-bar-track">
-        <div class="phase-bar-fill" style="width: ${pct}%; background: ${isDone ? 'linear-gradient(90deg, #10b981, #34d399)' : 'linear-gradient(90deg, #f59e0b, #fbbf24)'};"></div>
+        <div class="phase-bar-fill" style="width: ${pct}%; background-color: ${isDone ? 'var(--muted-green)' : 'var(--muted-amber)'};"></div>
       </div>
-      <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between;">
+      <div style="font-size: 0.72rem; color: var(--text-muted); display: flex; justify-content: space-between;">
         <span>${phase.items.length} checklist items</span>
-        <span style="font-weight: 700; color: ${isDone ? 'var(--neon-green)' : 'var(--neon-amber)'};">${pct}%</span>
+        <span style="font-weight: 600; color: ${isDone ? 'var(--muted-green-text)' : 'var(--muted-amber-text)'};">${pct}%</span>
       </div>
     `;
     container.appendChild(cell);
@@ -80,16 +80,17 @@ function renderMutationTable(log) {
 
   log.forEach(item => {
     const tr = document.createElement('tr');
+    const isCaught = item.result === 'Caught';
     tr.innerHTML = `
-      <td style="font-weight: 700; color: #fff;">${item.id}</td>
+      <td style="font-weight: 700; color: var(--text-pure);">${item.id}</td>
       <td class="code-cell">${item.target}</td>
-      <td style="font-size: 0.82rem;">${item.mutation}</td>
+      <td style="font-size: 0.8rem;">${item.mutation}</td>
       <td>
-        <span class="status-badge-neon ${item.result === 'Caught' ? 'badge-green' : 'badge-amber'}">
-          ${item.result === 'Caught' ? '✅ KILLED' : '⚠️ SURVIVED'}
+        <span class="status-badge-dull ${isCaught ? 'badge-green' : 'badge-amber'}">
+          ${isCaught ? 'KILLED' : 'SURVIVED'}
         </span>
       </td>
-      <td style="font-size: 0.78rem; color: var(--text-muted);">${item.caughtBy}</td>
+      <td style="font-size: 0.75rem; color: var(--text-muted);">${item.caughtBy}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -100,9 +101,11 @@ function renderClinicalReview(review) {
   if (review.reviewedTerms === 0) {
     container.innerHTML = `
       <div style="padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted);">
-        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📋</div>
-        <h3 style="color: #fff; font-size: 1.1rem;">Review Pending Clinical Read-Through</h3>
-        <p style="margin-top: 0.5rem; max-width: 540px; margin-left: auto; margin-right: auto; font-size: 0.85rem; color: var(--text-dim);">
+        <div style="margin-bottom: 0.5rem; color: var(--muted-slate-text);">
+          <svg class="icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3 style="color: var(--text-pure); font-size: 1rem; font-weight: 600;">Review Pending Clinical Read-Through</h3>
+        <p style="margin-top: 0.4rem; max-width: 500px; margin-left: auto; margin-right: auto; font-size: 0.8rem; color: var(--text-dim);">
           Print-ready review instrument generated at <code>docs/CLINICAL_REVIEW_SHEET.md</code>.
           Ready for a 30–45 minute line-item read-through with a pediatric nurse, clinical officer, or CHW supervisor.
         </p>
@@ -110,8 +113,8 @@ function renderClinicalReview(review) {
     `;
   } else {
     container.innerHTML = `
-      <div style="padding: 1.25rem;">
-        <span class="status-badge-neon badge-green">${review.reviewedTerms} of ${review.totalTerms} clinical terms verified</span>
+      <div style="padding: 1rem;">
+        <span class="status-badge-dull badge-green">${review.reviewedTerms} of ${review.totalTerms} clinical terms verified</span>
       </div>
     `;
   }
@@ -122,17 +125,19 @@ function renderUsabilityTesting(usability) {
   if (usability.completedSessions === 0) {
     container.innerHTML = `
       <div style="padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted);">
-        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👥</div>
-        <h3 style="color: #fff; font-size: 1.1rem;">Caregiver Sessions Ready to Schedule</h3>
-        <p style="margin-top: 0.5rem; max-width: 540px; margin-left: auto; margin-right: auto; font-size: 0.85rem; color: var(--text-dim);">
+        <div style="margin-bottom: 0.5rem; color: var(--muted-slate-text);">
+          <svg class="icon-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 style="color: var(--text-pure); font-size: 1rem; font-weight: 600;">Caregiver Sessions Ready to Schedule</h3>
+        <p style="margin-top: 0.4rem; max-width: 500px; margin-left: auto; margin-right: auto; font-size: 0.8rem; color: var(--text-dim);">
           Protocol template ready in <code>docs/USABILITY_NOTES.md</code>. Target: 5–8 informal caregiver sessions tracking breath counter usage, result clarity, and disclaimer friction.
         </p>
       </div>
     `;
   } else {
     container.innerHTML = `
-      <div style="padding: 1.25rem;">
-        <span class="status-badge-neon badge-green">${usability.completedSessions} of ${usability.targetSessions} caregiver sessions completed</span>
+      <div style="padding: 1rem;">
+        <span class="status-badge-dull badge-green">${usability.completedSessions} of ${usability.targetSessions} caregiver sessions completed</span>
       </div>
     `;
   }

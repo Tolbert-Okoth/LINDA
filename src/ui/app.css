@@ -7,12 +7,12 @@
   --color-text-light: #6c757d;
   --color-border: #dee2e6;
   
-  /* Triage Colors - ensuring WCAG contrast */
-  --color-red-bg: #dc3545;
+  /* Triage Colors - mature, calm tones ensuring strict WCAG contrast */
+  --color-red-bg: #8c3b3b;
   --color-red-text: #ffffff;
-  --color-yellow-bg: #ffc107;
-  --color-yellow-text: #212529; /* Dark text on yellow for contrast */
-  --color-green-bg: #28a745;
+  --color-yellow-bg: #c98e28;
+  --color-yellow-text: #1a1e24; /* Dark text on yellow for WCAG contrast */
+  --color-green-bg: #356e4e;
   --color-green-text: #ffffff;
 }
 
@@ -228,7 +228,19 @@ body {
 }
 
 .result-icon {
-  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-result {
+  width: 36px;
+  height: 36px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .action-box {
