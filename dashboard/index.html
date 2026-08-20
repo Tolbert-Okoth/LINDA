@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Slim Left Navigation Rail (Vector SVG Icons) -->
+    <!-- Slim Left Navigation Rail -->
     <nav class="nav-rail">
       <div class="rail-top">
         <div class="brand-icon-btn" title="LINDA Health Core">
@@ -18,14 +18,17 @@
           <button class="rail-btn active" data-tab="tab_overview" title="Operations & Overview">
             <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           </button>
+          <button class="rail-btn" data-tab="tab_live_verifier" title="Live Engine Triage Verifier">
+            <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
           <button class="rail-btn" data-tab="tab_build_health" title="Test & Mutation Telemetry">
             <svg class="icon" viewBox="0 0 24 24"><path d="M10 2v7.31L4.41 18.23A2 2 0 0 0 6 21h12a2 2 0 0 0 1.59-2.77L14 9.31V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><line x1="14" y1="9" x2="10" y2="9"/></svg>
           </button>
-          <button class="rail-btn" data-tab="tab_chw_spatial" title="CHW Catchment Simulation">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </button>
           <button class="rail-btn" data-tab="tab_clinical_review" title="Clinical Terminology Review">
             <svg class="icon" viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
+          </button>
+          <button class="rail-btn" data-tab="tab_chw_spatial" title="CHW Catchment Simulation">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </button>
           <button class="rail-btn" data-tab="tab_governance" title="Governance & Rules">
             <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -43,7 +46,7 @@
       </div>
     </nav>
 
-    <!-- Main Dashboard Workspace -->
+    <!-- Main Workspace -->
     <main class="main-workspace">
       <!-- Top System Strip -->
       <header class="system-strip">
@@ -72,7 +75,7 @@
         <div class="strip-right">
           <div class="search-box">
             <svg class="icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" placeholder="Search rules, thresholds, tests..." aria-label="Search dashboard">
+            <input type="text" id="global_search" placeholder="Search rules, thresholds, terms..." aria-label="Search dashboard">
           </div>
           <div class="user-badge">
             <div class="avatar">OS</div>
@@ -100,20 +103,17 @@
         <div class="filter-bar">
           <div class="pill-group">
             <button class="pill-filter active" data-tab="tab_overview">Overview <span class="pill-counter" id="badge_all_count">58</span></button>
+            <button class="pill-filter" data-tab="tab_live_verifier">Live Verifier <span class="pill-counter">Real</span></button>
             <button class="pill-filter" data-tab="tab_build_health">Build & Tests <span class="pill-counter">13</span></button>
-            <button class="pill-filter" data-tab="tab_chw_spatial">CHW Catchment <span class="pill-counter">Active</span></button>
             <button class="pill-filter" data-tab="tab_clinical_review">Clinical QA <span class="pill-counter">38</span></button>
+            <button class="pill-filter" data-tab="tab_chw_spatial">CHW Catchment <span class="pill-counter">Active</span></button>
             <button class="pill-filter" data-tab="tab_governance">Governance <span class="pill-counter">5</span></button>
           </div>
 
           <div class="toggle-group">
             <label class="toggle-label">
               <span>Safety invariants</span>
-              <div class="toggle-switch"></div>
-            </label>
-            <label class="toggle-label">
-              <span>Simulated telemetry</span>
-              <div class="toggle-switch"></div>
+              <div class="toggle-switch" id="toggle_invariants"></div>
             </label>
           </div>
         </div>
@@ -121,7 +121,6 @@
 
       <!-- TAB 1: OVERVIEW -->
       <section id="tab_overview" class="tab-pane active">
-        <!-- Hero Telemetry Grid -->
         <div class="hero-grid">
           <!-- Main Health Monitor Card -->
           <div class="dash-card">
@@ -181,7 +180,7 @@
             </div>
           </div>
 
-          <!-- Secondary Summary Card -->
+          <!-- Combinatorial Summary Card -->
           <div class="dash-card">
             <div class="card-header">
               <div class="card-title">Combinatorial Coverage</div>
@@ -241,7 +240,113 @@
         </div>
       </section>
 
-      <!-- TAB 2: BUILD & TEST HEALTH -->
+      <!-- TAB 2: LIVE ENGINE TRIAGE VERIFIER (REAL TIME ENGINE EXECUTION) -->
+      <section id="tab_live_verifier" class="tab-pane">
+        <div class="dash-card" style="margin-bottom: 1.5rem;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="icon" style="color: var(--muted-green-text);" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <div>
+                <div class="card-title">Live Triage Engine Execution Console</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted);">Direct in-memory execution of /src/logic/runTriage.js</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button id="btn_load_scenario_red" class="pill-filter" style="background: rgba(255,255,255,0.05);">Load RED Scenario</button>
+              <button id="btn_load_scenario_yellow" class="pill-filter" style="background: rgba(255,255,255,0.05);">Load YELLOW Scenario</button>
+              <button id="btn_load_scenario_green" class="pill-filter" style="background: rgba(255,255,255,0.05);">Load GREEN Scenario</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+            <!-- Inputs Panel -->
+            <div style="background: rgba(0,0,0,0.25); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <h3 style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-pure);">1. Clinical Encounter Parameters</h3>
+
+              <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                <div>
+                  <label style="font-size: 0.75rem; color: var(--text-muted);">Child Age (Months): <strong id="val_verifier_age" style="color: var(--text-pure);">14</strong></label>
+                  <input type="range" id="input_verifier_age" min="0" max="65" value="14" style="width: 100%; margin-top: 0.25rem;">
+                </div>
+
+                <div>
+                  <label style="font-size: 0.75rem; color: var(--text-muted);">Symptom Module</label>
+                  <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                    <button id="btn_vmod_diarrhoea" class="pill-filter active" style="flex: 1;">Diarrhoea</button>
+                    <button id="btn_vmod_breathing" class="pill-filter" style="flex: 1;">Breathing / Cough</button>
+                  </div>
+                </div>
+
+                <div id="vgroup_danger_signs" style="padding: 0.75rem; background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                  <div style="font-size: 0.75rem; font-weight: 600; color: var(--muted-amber-text); margin-bottom: 0.4rem;">General Danger Signs</div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; font-size: 0.75rem;">
+                    <label><input type="checkbox" id="v_convulsions"> Convulsions</label>
+                    <label><input type="checkbox" id="v_vomits_everything"> Vomits everything</label>
+                    <label><input type="checkbox" id="v_lethargic"> Lethargic/Unconscious</label>
+                    <label><input type="checkbox" id="v_not_feeding_well"> Not feeding well</label>
+                  </div>
+                </div>
+
+                <!-- Diarrhoea Specifics -->
+                <div id="vgroup_diarrhoea" style="padding: 0.75rem; background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                  <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-pure); margin-bottom: 0.4rem;">Diarrhoea Specifics</div>
+                  <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.75rem;">
+                    <label>Duration: <input type="number" id="v_duration_days" value="2" min="1" max="30" style="width: 50px; background: transparent; border: 1px solid var(--border-subtle); color: #fff; padding: 2px 4px; border-radius: 4px;"> days</label>
+                    <label><input type="checkbox" id="v_blood_in_stool"> Blood in stool (Dysentery)</label>
+                    <label><input type="checkbox" id="v_sunken_eyes"> Sunken eyes</label>
+                    <label><input type="checkbox" id="v_drinks_poorly"> Drinks poorly / unable</label>
+                    <label><input type="checkbox" id="v_drinks_eagerly"> Drinks eagerly / thirsty</label>
+                    <label><input type="checkbox" id="v_skin_pinch_very_slow"> Skin pinch very slow (&gt;2s)</label>
+                    <label><input type="checkbox" id="v_skin_pinch_slow"> Skin pinch slow</label>
+                  </div>
+                </div>
+
+                <!-- Breathing Specifics -->
+                <div id="vgroup_breathing" style="display: none; padding: 0.75rem; background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                  <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-pure); margin-bottom: 0.4rem;">Breathing Specifics</div>
+                  <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.75rem;">
+                    <label>Respiratory Rate: <input type="number" id="v_respiratory_rate" value="38" min="10" max="120" style="width: 60px; background: transparent; border: 1px solid var(--border-subtle); color: #fff; padding: 2px 4px; border-radius: 4px;"> bpm</label>
+                    <label><input type="checkbox" id="v_chest_indrawing"> Lower chest indrawing</label>
+                    <label><input type="checkbox" id="v_stridor_calm"> Stridor in calm child</label>
+                  </div>
+                </div>
+
+                <button id="btn_execute_verifier" class="pill-filter active" style="background: var(--muted-green); color: #fff; padding: 0.6rem; border-radius: 6px; font-weight: 700;">
+                  Execute Real Engine Triage
+                </button>
+              </div>
+            </div>
+
+            <!-- Output Payload Panel -->
+            <div style="background: rgba(0,0,0,0.25); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 style="font-size: 0.9rem; margin-bottom: 0.75rem; color: var(--text-pure);">2. Engine Evaluation Result</h3>
+
+                <div id="voutput_badge" class="status-badge-dull badge-green" style="font-size: 1rem; padding: 0.4rem 0.8rem; display: inline-block; margin-bottom: 0.75rem;">
+                  TIER: GREEN
+                </div>
+
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.75rem;">
+                  <div>Classification: <strong id="voutput_classification" style="color: var(--text-pure);">no_dehydration</strong></div>
+                  <div style="margin-top: 0.25rem;">Reasons: <span id="voutput_reasons" style="color: var(--text-pure);">• No signs of dehydration.</span></div>
+                </div>
+
+                <div id="voutput_dosing_block" style="padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 0.75rem;">
+                  <div style="font-size: 0.75rem; font-weight: 600; color: var(--muted-green-text);">Calculated Dosing Payload:</div>
+                  <div id="voutput_dosing_text" style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.25rem;">Zinc 20mg x 14 days, ORS 100-200mL per stool</div>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.25rem;">Raw JSON Output Payload:</div>
+                <pre id="voutput_json" style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.72rem; color: var(--muted-slate-text); overflow-x: auto; max-height: 180px;"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BUILD & TEST HEALTH -->
       <section id="tab_build_health" class="tab-pane">
         <div class="dash-card" style="margin-bottom: 1.5rem;">
           <div class="card-header">
@@ -265,19 +370,56 @@
         </div>
       </section>
 
-      <!-- TAB 3: CHW CATCHMENT & SPATIAL SIMULATION -->
+      <!-- TAB 4: CLINICAL QA (FULL 38 TERMS TABLE) -->
+      <section id="tab_clinical_review" class="tab-pane">
+        <div class="dash-card" style="margin-bottom: 1.5rem;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="icon" style="color: var(--muted-slate-text);" viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
+              <div>
+                <div class="card-title">Swahili Clinical Terminology Review Sheet (docs/CLINICAL_REVIEW_SHEET.md)</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted);">All 38 clinical items for pediatrician & CHW supervisor sign-off</div>
+              </div>
+            </div>
+            <span class="status-badge-dull badge-amber">38 CLINICAL TERMS</span>
+          </div>
+
+          <div class="dark-table-container">
+            <table class="dark-table">
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>Clinical Section</th>
+                  <th>English Source</th>
+                  <th>Current Swahili (sw.json)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="clinical_terms_tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="card-header">
+            <div class="card-title">Caregiver Usability Testing Sessions (docs/USABILITY_NOTES.md)</div>
+            <span class="status-badge-dull badge-amber">TARGET: 5–8 SESSIONS</span>
+          </div>
+          <div id="usability_testing_content"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CHW CATCHMENT & SPATIAL SIMULATION -->
       <section id="tab_chw_spatial" class="tab-pane">
         <div class="dash-card" style="margin-bottom: 1.5rem;">
           <div class="card-header">
-            <div class="card-title">Community Catchment Spatial Telemetry (Prototype)</div>
-            <span class="status-badge-dull badge-amber">PROTOTYPE MOCKUP</span>
+            <div class="card-title">Community Catchment Spatial Telemetry (Simulated Prototype)</div>
+            <span class="status-badge-dull badge-amber">SIMULATION</span>
           </div>
 
-          <!-- Spatial Simulation Canvas -->
           <div class="map-canvas-container">
             <div class="map-grid-overlay"></div>
 
-            <!-- Floating Speed & Catchment Widget -->
             <div class="floating-telemetry-box">
               <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
@@ -288,7 +430,7 @@
               </div>
 
               <div style="margin-top: 0.65rem; font-size: 0.72rem; color: var(--text-dim);">
-                <div>Active Referrals: <strong>3 Patients Today</strong></div>
+                <div>Active Referrals: <strong id="chw_active_referrals">3 Patients Today</strong></div>
                 <div style="margin-top: 0.2rem;">Est. Transit to Sub-County Hospital: <strong>18 mins</strong></div>
               </div>
 
@@ -303,7 +445,6 @@
               </div>
             </div>
 
-            <!-- Floating Compass Widget -->
             <div class="floating-compass-box">
               <div class="compass-inner">
                 <span>N</span>
@@ -312,7 +453,6 @@
               </div>
             </div>
 
-            <!-- Hub 1: Hospital -->
             <div class="spatial-hub" style="top: 45%; left: 52%;">
               <div class="hub-pulse">
                 <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
@@ -320,7 +460,6 @@
               <div class="hub-label">Sub-County Referral Hospital</div>
             </div>
 
-            <!-- Hub 2: Health Centre -->
             <div class="spatial-hub" style="top: 25%; left: 25%;">
               <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--muted-amber-bg); border: 1px solid var(--muted-amber); display: flex; align-items: center; justify-content: center;">
                 <svg class="icon-sm" viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
@@ -328,7 +467,6 @@
               <div class="hub-label">Dispensary Level 2</div>
             </div>
 
-            <!-- Hub 3: CHW Household Cluster -->
             <div class="spatial-hub" style="bottom: 20%; right: 30%;">
               <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--muted-green-bg); border: 1px solid var(--muted-green); display: flex; align-items: center; justify-content: center;">
                 <svg class="icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -340,32 +478,13 @@
           <div class="alert-dark-box">
             <svg class="icon-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <div>
-              <strong>Rule 5 Governance Compliance:</strong> In accordance with <code>AGENTS.md</code>, LINDA runs 100% client-side with zero remote telemetry or tracking. This spatial simulation demonstrates potential future opt-in CHW coordination (Phase D). No patient data is transmitted.
+              <strong>Rule 5 Governance Compliance:</strong> In accordance with <code>AGENTS.md</code>, LINDA runs 100% client-side with zero remote telemetry or tracking.
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: CLINICAL & PILOT REVIEW -->
-      <section id="tab_clinical_review" class="tab-pane">
-        <div class="dash-card" style="margin-bottom: 1.5rem;">
-          <div class="card-header">
-            <div class="card-title">Swahili Clinical Terminology Review Sheet</div>
-            <span class="status-badge-dull badge-amber">READY FOR CLINICIAN</span>
-          </div>
-          <div id="clinical_review_content"></div>
-        </div>
-
-        <div class="dash-card">
-          <div class="card-header">
-            <div class="card-title">Caregiver Usability Testing Sessions</div>
-            <span class="status-badge-dull badge-amber">TARGET: 5–8 SESSIONS</span>
-          </div>
-          <div id="usability_testing_content"></div>
-        </div>
-      </section>
-
-      <!-- TAB 5: GOVERNANCE -->
+      <!-- TAB 6: GOVERNANCE -->
       <section id="tab_governance" class="tab-pane">
         <div class="dash-card">
           <div class="card-header">
@@ -404,6 +523,6 @@
     </main>
   </div>
 
-  <script src="./dashboard.js"></script>
+  <script type="module" src="./dashboard.js"></script>
 </body>
 </html>

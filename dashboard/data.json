@@ -2,7 +2,7 @@
   "metadata": {
     "appName": "LINDA",
     "version": "1.0-tested",
-    "lastRefreshed": "2026-08-20T06:10:04.853Z",
+    "lastRefreshed": "2026-08-20T06:53:28.009Z",
     "governanceFile": "AGENTS.md",
     "safetyInvariantRule": "Rule 2: RED Cannot Be Overridden",
     "offlineFirstRule": "Rule 5: Client-Side Only / Zero Remote Telemetry"
@@ -361,6 +361,312 @@
     "totalTerms": 38,
     "reviewedTerms": 0,
     "isComplete": false,
+    "terms": [
+      {
+        "section": "Section 1: General Danger Signs & Young Infant Signs",
+        "key": "q_not_feeding_well",
+        "english": "Is the child not feeding well or breastfeeding poorly?",
+        "swahili": "Mtoto hali vizuri au hanyonyi vizuri?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 1: General Danger Signs & Young Infant Signs",
+        "key": "q_vomits_everything",
+        "english": "Does the child vomit everything?",
+        "swahili": "Mtoto anatapika kila kitu?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 1: General Danger Signs & Young Infant Signs",
+        "key": "q_convulsions",
+        "english": "Has the child had convulsions (fits) during this illness?",
+        "swahili": "Mtoto amepata degedege wakati wa ugonjwa huu?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 1: General Danger Signs & Young Infant Signs",
+        "key": "q_lethargic_or_unconscious",
+        "english": "Is the child lethargic or unconscious?",
+        "swahili": "Mtoto ana ulegevu au amepoteza fahamu?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 1: General Danger Signs & Young Infant Signs",
+        "key": "q_fast_or_difficult_breathing",
+        "english": "Does the child have fast or difficult breathing?",
+        "swahili": "Mtoto anapumua haraka au kwa shida?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 1: General Danger Signs & Young Infant Signs",
+        "key": "q_severe_chest_indrawing",
+        "english": "Does the child have severe chest indrawing (chest goes in when breathing in)?",
+        "swahili": "Kifua kinaingia ndani sana wakati wa kupumua?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 1: General Danger Signs & Young Infant Signs",
+        "key": "q_fever_or_low_temp",
+        "english": "Does the child have a fever or low body temperature?",
+        "swahili": "Mtoto ana homa au joto la chini la mwili?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 1: General Danger Signs & Young Infant Signs",
+        "key": "q_abnormal_movement",
+        "english": "Does the child only move when stimulated, or not move at all?",
+        "swahili": "Mtoto anasonga tu anaposhtuliwa, au hasongi kabisa?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 2: Breathing & Chest Signs",
+        "key": "q_respiratory_rate",
+        "english": "Count the breaths for a full 60 seconds when the child is calm. How many breaths?",
+        "swahili": "Hesabu mivuto ya pumzi kwa sekunde 60 kamili wakati mtoto ametulia. Mivuto mingapi?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 2: Breathing & Chest Signs",
+        "key": "q_chest_indrawing",
+        "english": "Does the child have chest indrawing (lower chest wall goes in when breathing in)?",
+        "swahili": "Kifua kinaingia ndani (sehemu ya chini ya kifua kuingia ndani wakati wa kupumua)?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 2: Breathing & Chest Signs",
+        "key": "q_stridor_calm",
+        "english": "Does the child have stridor (a harsh noise when breathing in) when calm?",
+        "swahili": "Mtoto anatoa sauti isiyo ya kawaida wakati wa kuvuta pumzi akiwa ametulia?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 3: Diarrhoea & Dehydration Signs",
+        "key": "q_duration_days",
+        "english": "For how long has the child had diarrhoea? (days)",
+        "swahili": "Mtoto ameharisha kwa siku ngapi? (siku)",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 3: Diarrhoea & Dehydration Signs",
+        "key": "q_blood_in_stool",
+        "english": "Is there blood in the stool?",
+        "swahili": "Kuna damu kwenye kinyesi?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 3: Diarrhoea & Dehydration Signs",
+        "key": "q_restless_or_irritable",
+        "english": "Is the child restless or irritable?",
+        "swahili": "Mtoto anahangaika au kukasirika haraka?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 3: Diarrhoea & Dehydration Signs",
+        "key": "q_sunken_eyes",
+        "english": "Are the child's eyes sunken?",
+        "swahili": "Macho ya mtoto yameingia ndani?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 3: Diarrhoea & Dehydration Signs",
+        "key": "q_drinks_poorly_or_unable",
+        "english": "Is the child not able to drink or drinking poorly?",
+        "swahili": "Mtoto hawezi kunywa au anakunywa kwa shida?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 3: Diarrhoea & Dehydration Signs",
+        "key": "q_drinks_eagerly_thirsty",
+        "english": "Is the child drinking eagerly, thirsty?",
+        "swahili": "Mtoto anakunywa kwa pupa au ana kiu sana?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 3: Diarrhoea & Dehydration Signs",
+        "key": "q_skin_pinch_very_slow",
+        "english": "Does a skin pinch go back very slowly (more than 2 seconds)?",
+        "swahili": "Ngozi ikivutwa inarudi taratibu sana (zaidi ya sekunde 2)?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 3: Diarrhoea & Dehydration Signs",
+        "key": "q_skin_pinch_slow",
+        "english": "Does a skin pinch go back slowly?",
+        "swahili": "Ngozi ikivutwa inarudi taratibu?",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_red_title",
+        "english": "SEEK EMERGENCY CARE NOW",
+        "swahili": "TAFUTA MATIBABU YA DHARURA SASA",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_red_desc",
+        "english": "These signs suggest your child needs emergency care right away.",
+        "swahili": "Dalili hizi zinaonyesha mtoto wako anahitaji matibabu ya dharura mara moja.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_red_action",
+        "english": "Go to the nearest hospital or health centre immediately.",
+        "swahili": "Nenda kwenye hospitali au kituo cha afya kilicho karibu mara moja.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_yellow_title",
+        "english": "SEEK CARE TODAY",
+        "swahili": "TAFUTA MATIBABU LEO",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_yellow_desc",
+        "english": "These signs suggest your child needs care from a health worker today.",
+        "swahili": "Dalili hizi zinaonyesha mtoto wako anahitaji matibabu kutoka kwa mhudumu wa afya leo.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_yellow_action",
+        "english": "Go to a health facility today. Bring the child's health record.",
+        "swahili": "Nenda kwenye kituo cha afya leo. Beba kadi ya kliniki ya mtoto.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_green_title",
+        "english": "MANAGE AT HOME",
+        "swahili": "HUDUMA YA NYUMBANI",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_green_desc",
+        "english": "These signs suggest your child can be managed at home right now. Watch closely for any worsening signs.",
+        "swahili": "Dalili hizi zinaonyesha mtoto wako anaweza kuhudumiwa nyumbani kwa sasa. Fuatilia kwa karibu dalili zozote za kuzidiwa.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 4: Urgency Tiers & Care Recommendations",
+        "key": "result_green_action",
+        "english": "Follow the home care steps below.",
+        "swahili": "Fuata hatua za huduma ya nyumbani hapa chini.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 5: ORS / Zinc Dosing & Feeding Guidance (GREEN-Only)",
+        "key": "dosing_zinc_instruction",
+        "english": "Give {dose} mg of Zinc once daily for {duration} days.",
+        "swahili": "Mpe {dose} mg za Zinki mara moja kwa siku kwa siku {duration}.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 5: ORS / Zinc Dosing & Feeding Guidance (GREEN-Only)",
+        "key": "dosing_ors_instruction",
+        "english": "Give {min}-{max} mL of ORS after each loose stool. Follow the mixing instructions on the sachet.",
+        "swahili": "Mpe mililita (mL) {min}-{max} za ORS kila baada ya kuharisha. Fuata maelekezo ya kuchanganya kwenye pakiti.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 5: ORS / Zinc Dosing & Feeding Guidance (GREEN-Only)",
+        "key": "dosing_ors_under_6m_caution",
+        "english": "Continue breastfeeding as the main fluid. Only give ORS under the guidance of a health worker.",
+        "swahili": "Endelea kunyonyesha kama kiowevu kikuu. Mpe ORS chini ya ushauri wa mhudumu wa afya pekee.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 5: ORS / Zinc Dosing & Feeding Guidance (GREEN-Only)",
+        "key": "feeding_always_instruction",
+        "english": "Continue breastfeeding and feeding the child normally to maintain strength.",
+        "swahili": "Endelea kunyonyesha na kumlisha mtoto kawaida ili kudumisha nguvu.",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 6: IMCI Return-Immediately Precautions (GREEN-Only Safety Net)",
+        "key": "return_immediately_title",
+        "english": "Seek Care Immediately If Your Child:",
+        "swahili": "Tafuta Matibabu Mara Moja Ikiwa Mtoto Wako:",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 6: IMCI Return-Immediately Precautions (GREEN-Only Safety Net)",
+        "key": "return_sign_unable_drink",
+        "english": "Cannot drink or breastfeed, or drinks poorly",
+        "swahili": "Hawezi kunywa au kunyonya, au anakunywa kwa shida sana",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 6: IMCI Return-Immediately Precautions (GREEN-Only Safety Net)",
+        "key": "return_sign_vomits_everything",
+        "english": "Vomits everything",
+        "swahili": "Anatapika kila kitu",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 6: IMCI Return-Immediately Precautions (GREEN-Only Safety Net)",
+        "key": "return_sign_breathing",
+        "english": "Develops fast or difficult breathing",
+        "swahili": "Anapata pumzi ya haraka au ya shida",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 6: IMCI Return-Immediately Precautions (GREEN-Only Safety Net)",
+        "key": "return_sign_blood_stool",
+        "english": "Has blood in the stool",
+        "swahili": "Anatoa damu kwenye kinyesi",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      },
+      {
+        "section": "Section 6: IMCI Return-Immediately Precautions (GREEN-Only Safety Net)",
+        "key": "return_sign_fever_worse",
+        "english": "Develops a fever or condition gets worse",
+        "swahili": "Anapata homa au hali yake inazidi kuwa mbaya",
+        "feedback": "Pending clinician read-through",
+        "reviewed": false
+      }
+    ],
     "status": "PENDING_REVIEW"
   },
   "usabilityTesting": {

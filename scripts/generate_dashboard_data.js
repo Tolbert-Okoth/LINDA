@@ -82,23 +82,46 @@ function parseMutationLog(filePath) {
 }
 
 function parseClinicalSheet(filePath) {
-  if (!fs.existsSync(filePath)) return { totalTerms: 0, reviewedTerms: 0, sections: 0 };
+  if (!fs.existsSync(filePath)) return { totalTerms: 0, reviewedTerms: 0, sections: 0, terms: [] };
 
   const content = fs.readFileSync(filePath, 'utf8');
-  const rows = content.split('\n').filter(l => l.startsWith('| `q_') || l.startsWith('| `result_') || l.startsWith('| `dosing_') || l.startsWith('| `return_') || l.startsWith('| `feeding_'));
+  const lines = content.split('\n');
+  const terms = [];
+  let currentSection = 'General';
 
-  let reviewed = 0;
-  for (const row of rows) {
-    const parts = row.split('|').map(p => p.trim());
-    if (parts.length >= 5 && parts[4].length > 0) {
-      reviewed++;
+  for (const line of lines) {
+    const secMatch = line.match(/^###\s+(Section\s+\d+:\s+[^—\n]+)/i);
+    if (secMatch) {
+      currentSection = secMatch[1].trim();
+      continue;
+    }
+
+    if (line.startsWith('| `')) {
+      const parts = line.split('|').map(p => p.trim()).filter(Boolean);
+      if (parts.length >= 3) {
+        const key = parts[0].replace(/`/g, '');
+        const english = parts[1];
+        const swahili = parts[2];
+        const feedback = parts.length >= 4 ? parts[3] : '';
+        terms.push({
+          section: currentSection,
+          key,
+          english,
+          swahili,
+          feedback: feedback || 'Pending clinician read-through',
+          reviewed: feedback.trim().length > 0
+        });
+      }
     }
   }
 
+  const reviewedCount = terms.filter(t => t.reviewed).length;
+
   return {
-    totalTerms: rows.length,
-    reviewedTerms: reviewed,
-    isComplete: reviewed > 0 && reviewed === rows.length
+    totalTerms: terms.length,
+    reviewedTerms: reviewedCount,
+    isComplete: reviewedCount > 0 && reviewedCount === terms.length,
+    terms
   };
 }
 
