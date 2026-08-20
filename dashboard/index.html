@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINDA — Program & Quality Assurance Dashboard</title>
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-icon">🛡️</span>
+          <div>
+            <div class="brand-title">LINDA</div>
+            <div class="brand-badge">Internal Dashboard</div>
+          </div>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-btn active" data-tab="tab_overview">
+              <span>📊</span> Overview & Progress
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-tab="tab_build_health">
+              <span>🔬</span> Build & Test Health
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-tab="tab_clinical_review">
+              <span>🩺</span> Clinical & Pilot Review
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-tab="tab_chw_mockup">
+              <span>🏥</span> CHW Referral View
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>Release: <strong id="app_version">v1.0-tested</strong></div>
+        <div id="last_refreshed" style="margin-top: 0.25rem;">Loading data...</div>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="main-viewport">
+      <header class="header">
+        <div class="header-title">
+          <h2>LINDA Child Health Triage Engine</h2>
+          <div class="header-subtitle">Kenya WHO-IMCI Under-5 Safety & Clinical Triage Program</div>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <span class="status-pill green">● Core Safety Invariants Verified</span>
+          <span class="status-pill blue">100% Client-Side / Zero Telemetry</span>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab_overview" class="tab-content active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Automated Test Suites</div>
+            <div class="kpi-value" id="kpi_test_count">58 / 58</div>
+            <div class="kpi-subtext" id="kpi_test_suites">13 Suites (100% Pass)</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Exhaustive Combinatorial Permutations</div>
+            <div class="kpi-value" id="kpi_combinations">2,244</div>
+            <div class="kpi-subtext" id="kpi_fuzz_count">+ 1,000 Fuzz Runs</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Mutation Fault Detection Rate</div>
+            <div class="kpi-value" id="kpi_mutations_killed">10 / 10</div>
+            <div class="kpi-subtext" id="kpi_mutation_rate">100% Catch Rate (0 Surviving)</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Swahili Clinical Review Status</div>
+            <div class="kpi-value" id="kpi_clinical_review">0 / 38</div>
+            <div class="kpi-subtext" id="kpi_clinical_subtext">Pending Human Review</div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">Core Engineering Build Queue (01_TODO.md)</div>
+            <span class="status-pill green">100% COMPLETE</span>
+          </div>
+          <div id="engineering_phases_list" class="phase-list">
+            <!-- Injected by dashboard.js -->
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">Post-Build Human & Pilot Review Queue (POST_BUILD_TODO.md)</div>
+            <span class="status-pill amber">PHASE A IN PROGRESS</span>
+          </div>
+          <div id="post_build_phases_list" class="phase-list">
+            <!-- Injected by dashboard.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BUILD & TEST HEALTH -->
+      <section id="tab_build_health" class="tab-content">
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">Mutation Testing & Bug Sensitivity Matrix</div>
+            <span class="status-pill green">10 of 10 Mutations Killed</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mutation ID</th>
+                  <th>Target Logic Line</th>
+                  <th>Deliberate Mutation</th>
+                  <th>Result</th>
+                  <th>Defect Caught By</th>
+                </tr>
+              </thead>
+              <tbody id="mutation_tbody">
+                <!-- Injected by dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">Architectural Governance Guardrails</div>
+            <span class="status-pill green">Strictly Enforced</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+            <div style="padding: 1rem; background-color: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid var(--border-color);">
+              <strong style="color: var(--accent-blue);">Rule 1: Zero Invented Numbers</strong>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                All thresholds, breath count cutoffs, and dosing numbers read directly from <code>imci_thresholds.json</code>. Automated regex test passes with 0 literals.
+              </p>
+            </div>
+            <div style="padding: 1rem; background-color: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid var(--border-color);">
+              <strong style="color: var(--accent-blue);">Rule 2: RED Cannot Be Overridden</strong>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                General danger signs run first and short-circuit immediately to RED. Invariant holds across 1,000 randomized property fuzz runs.
+              </p>
+            </div>
+            <div style="padding: 1rem; background-color: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid var(--border-color);">
+              <strong style="color: var(--accent-blue);">Rule 4: Dosing Strictly Gated to GREEN</strong>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                Home care instructions and Zinc/ORS tables are strictly null for all YELLOW and RED tiers to prevent care delays.
+              </p>
+            </div>
+            <div style="padding: 1rem; background-color: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid var(--border-color);">
+              <strong style="color: var(--accent-blue);">Rule 5: Zero Remote Telemetry</strong>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                100% client-side offline execution. Zero analytics SDKs, zero background data transmissions, zero user data exfiltration.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CLINICAL & PILOT REVIEW -->
+      <section id="tab_clinical_review" class="tab-content">
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">Swahili Terminology Review (docs/CLINICAL_REVIEW_SHEET.md)</div>
+            <span class="status-pill amber">Ready for Clinical Partner</span>
+          </div>
+          <div id="clinical_review_content">
+            <!-- Injected by dashboard.js -->
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">Caregiver Usability Testing (docs/USABILITY_NOTES.md)</div>
+            <span class="status-pill amber">Target: 5–8 Caregivers</span>
+          </div>
+          <div id="usability_testing_content">
+            <!-- Injected by dashboard.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CHW REFERRAL VIEW (MOCKUP) -->
+      <section id="tab_chw_mockup" class="tab-content">
+        <div class="disclaimer-banner">
+          <span style="font-size: 1.5rem;">⚠️</span>
+          <div>
+            <strong>GOVERNANCE NOTICE: SIMULATED PROTOTYPE MOCKUP ONLY</strong>
+            <p style="margin-top: 0.25rem; font-size: 0.85rem;">
+              Per <code>AGENTS.md</code> Rule 5, LINDA operates entirely client-side with zero remote telemetry or tracking.
+              This referral queue view is a static design prototype demonstrating how an optional, explicitly consented opt-in CHW sync layer could look in future phases (Phase D).
+              No patient data is received, stored, or transmitted.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">Simulated Community Referral Catchment Queue</div>
+            <span class="status-pill amber">Prototype View</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Referral ID</th>
+                <th>Time (Simulated)</th>
+                <th>Age Band</th>
+                <th>Triage Tier</th>
+                <th>Observed Danger Signs</th>
+                <th>Referral Action Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-family: monospace;">REF-2026-0801</td>
+                <td>10 mins ago</td>
+                <td>Young Infant (1mo)</td>
+                <td><span class="status-pill" style="background-color: rgba(239, 68, 68, 0.2); color: #ef4444;">🚨 RED</span></td>
+                <td>Fast breathing (65 bpm) + Chest indrawing</td>
+                <td>Referred to Sub-County Hospital</td>
+              </tr>
+              <tr>
+                <td style="font-family: monospace;">REF-2026-0802</td>
+                <td>35 mins ago</td>
+                <td>Child (24mo)</td>
+                <td><span class="status-pill" style="background-color: rgba(245, 158, 11, 0.2); color: #f59e0b;">⚠️ YELLOW</span></td>
+                <td>Fast breathing (45 bpm), no danger signs</td>
+                <td>Referred to Health Centre today</td>
+              </tr>
+              <tr>
+                <td style="font-family: monospace;">REF-2026-0803</td>
+                <td>2 hours ago</td>
+                <td>Infant (8mo)</td>
+                <td><span class="status-pill" style="background-color: rgba(16, 185, 129, 0.2); color: #10b981;">🏠 GREEN</span></td>
+                <td>Diarrhoea (2 days), no dehydration</td>
+                <td>Home management (ORS + Zinc 20mg x 14d)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./dashboard.js"></script>
+</body>
+</html>

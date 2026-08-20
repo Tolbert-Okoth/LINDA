@@ -1,0 +1,371 @@
+{
+  "metadata": {
+    "appName": "LINDA",
+    "version": "1.0-tested",
+    "lastRefreshed": "2026-08-20T05:25:28.081Z",
+    "governanceFile": "AGENTS.md",
+    "safetyInvariantRule": "Rule 2: RED Cannot Be Overridden",
+    "offlineFirstRule": "Rule 5: Client-Side Only / Zero Remote Telemetry"
+  },
+  "buildHealth": {
+    "status": "VERIFIED_GREEN",
+    "tests": {
+      "totalSuites": 13,
+      "totalTests": 58,
+      "combinatorialDiarrhoea": 1536,
+      "combinatorial3StateClinical": 648,
+      "combinatorialBreathing": 60,
+      "fuzzRuns": 1000,
+      "passingRate": 100,
+      "failingTests": 0,
+      "hardcodedLiterals": 0
+    },
+    "mutations": {
+      "totalTested": 10,
+      "caught": 10,
+      "survived": 0,
+      "log": [
+        {
+          "id": "M1",
+          "target": "classifyDiarrhoea.js: Severe dehydration threshold",
+          "mutation": "Change >= severe_dehydration_min_signs to > (requires 3 signs instead of 2)",
+          "mechanism": "False negative on 2-sign severe dehydration",
+          "result": "Caught",
+          "caughtBy": "tests/combinatorial.test.js, tests/adversarial.test.js (Test 12), tests/classifyDiarrhoea.test.js"
+        },
+        {
+          "id": "M2",
+          "target": "classifyBreathing.js: Young infant fast breathing",
+          "mutation": "Change >= cutoffBpm to > (60 bpm young infant fails to trigger RED)",
+          "mechanism": "Young infant at exact 60 bpm boundary wrongly classified as GREEN",
+          "result": "Caught",
+          "caughtBy": "tests/adversarial.test.js (Test 5), tests/classifyBreathing.test.js"
+        },
+        {
+          "id": "M3",
+          "target": "classifyBreathing.js: Young infant chest indrawing",
+          "mutation": "Downgrade young infant chest indrawing to YELLOW (match older child fast breathing)",
+          "mechanism": "Young infant with severe chest indrawing misclassified as YELLOW",
+          "result": "Caught",
+          "caughtBy": "tests/adversarial.test.js (Test 6), tests/combinatorial.test.js"
+        },
+        {
+          "id": "M4",
+          "target": "classifyDiarrhoea.js: Dysentery / Persistent diarrhoea override",
+          "mutation": "Change isPersistent || hasBlood to &&",
+          "mechanism": "Blood in stool alone with <14d diarrhoea misclassified as GREEN",
+          "result": "Caught",
+          "caughtBy": "tests/adversarial.test.js (Test 8), tests/combinatorial.test.js"
+        },
+        {
+          "id": "M5",
+          "target": "classifyDiarrhoea.js: Persistent diarrhoea boundary",
+          "mutation": "Change >= persistent_diarrhoea_days_threshold to > (14 days fails override)",
+          "mechanism": "14-day persistent diarrhoea fails to trigger minimum YELLOW",
+          "result": "Caught",
+          "caughtBy": "tests/adversarial.test.js (Test 9), tests/combinatorial.test.js"
+        },
+        {
+          "id": "M6",
+          "target": "runTriage.js: Danger signs short-circuit",
+          "mutation": "Downgrade or omit dosing: null on danger signs short-circuit",
+          "mechanism": "Dosing data leaks into RED result",
+          "result": "Caught",
+          "caughtBy": "tests/property_based.test.js (Property 2), tests/runTriage.test.js"
+        },
+        {
+          "id": "M7",
+          "target": "checkGeneralDangerSigns.js: Sign list selection",
+          "mutation": "Swap young_infant and older_child danger sign lists",
+          "mechanism": "Young infant danger signs (`not_feeding_well`, `severe_chest_indrawing`) ignored",
+          "result": "Caught",
+          "caughtBy": "tests/combinatorial.test.js (Test 3), tests/checkGeneralDangerSigns.test.js"
+        },
+        {
+          "id": "M8",
+          "target": "classifyAge.js: 60-month upper boundary",
+          "mutation": "Change >= max_allowed_months to > (allows 60 months as valid)",
+          "mechanism": "60-month-old child accepted instead of routed to clinician",
+          "result": "Caught",
+          "caughtBy": "tests/property_based.test.js (Property 3), tests/adversarial.test.js (Test 13), tests/classifyAge.test.js"
+        },
+        {
+          "id": "M9",
+          "target": "sw.json: Translation token mutation",
+          "mutation": "Rename {dose} to {mg} in dosing_zinc_instruction",
+          "mechanism": "Placeholder unresolved at runtime, breaking caregiver instructions",
+          "result": "Caught",
+          "caughtBy": "tests/i18n_content_integrity.test.js (Test 2)"
+        },
+        {
+          "id": "M10",
+          "target": "src/logic/*.js: Hardcoded medical numbers",
+          "mutation": "Introduce a hardcoded literal 14 directly in executable logic",
+          "mechanism": "Regression on Single Source of Truth architecture",
+          "result": "Caught",
+          "caughtBy": "tests/code_audit.test.js"
+        }
+      ]
+    }
+  },
+  "phaseProgress": {
+    "engineeringPhases": {
+      "total": 29,
+      "completed": 29,
+      "phases": [
+        {
+          "name": "Phase 0",
+          "total": 5,
+          "completed": 5,
+          "items": [
+            {
+              "text": "Initialize repo structure: `/src/logic`, `/src/ui`, `/src/i18n`, `/src/data`, `/tests`, `/docs`",
+              "done": true
+            },
+            {
+              "text": "Create `AGENTS.md` at repo root by copying `03_AGENTS_RULES.md` verbatim — this is the governance",
+              "done": true
+            },
+            {
+              "text": "Choose stack and record the decision + one-line reason in `/docs/DECISIONS.md`:",
+              "done": true
+            },
+            {
+              "text": "Set up a test runner (whatever is idiomatic for the chosen stack). No stack should ship without one.",
+              "done": true
+            },
+            {
+              "text": "Create `/src/data/imci_thresholds.json` (or equivalent typed module) as the SINGLE source of truth",
+              "done": true
+            }
+          ]
+        },
+        {
+          "name": "Phase 1",
+          "total": 7,
+          "completed": 7,
+          "items": [
+            {
+              "text": "Implement `classifyAge(ageInMonths)` → returns one of `young_infant` (0–2mo), `infant` (2–12mo),",
+              "done": true
+            },
+            {
+              "text": "Implement `checkGeneralDangerSigns(answers)` → boolean. This runs FIRST in every flow, before the",
+              "done": true
+            },
+            {
+              "text": "Implement `classifyDiarrhoea(ageband, answers)` → `{tier: GREEN|YELLOW|RED, reasons: [...]}`",
+              "done": true
+            },
+            {
+              "text": "Implement `classifyBreathing(ageband, respiratoryRate, answers)` → `{tier, reasons}` using the",
+              "done": true
+            },
+            {
+              "text": "Implement `getOrsZincDosing(ageband, weightKg | null)` → dosing instructions, GREEN-tier diarrhoea",
+              "done": true
+            },
+            {
+              "text": "Write a top-level `runTriage(module, ageInMonths, answers)` that composes the above in the correct",
+              "done": true
+            },
+            {
+              "text": "Full test suite for Phase 1 must pass before starting Phase 2. Do not proceed with a red test suite.",
+              "done": true
+            }
+          ]
+        },
+        {
+          "name": "Phase 2",
+          "total": 3,
+          "completed": 3,
+          "items": [
+            {
+              "text": "Build `/src/i18n/en.json` and `/src/i18n/sw.json` with every user-facing string as a key. No English",
+              "done": true
+            },
+            {
+              "text": "Write the actual copy for each tier's output screen: what GREEN says (home care steps + dosing),",
+              "done": true
+            },
+            {
+              "text": "Add a one-time, dismissible disclaimer shown before first use: this tool does not replace a health",
+              "done": true
+            }
+          ]
+        },
+        {
+          "name": "Phase 3",
+          "total": 7,
+          "completed": 7,
+          "items": [
+            {
+              "text": "Landing screen: pick condition (diarrhoea / cough-breathing), enter child's age in months.",
+              "done": true
+            },
+            {
+              "text": "Diarrhoea flow: sequential yes/no + simple inputs (mirrors `02_DATA_SOURCES.md` §Diarrhoea question",
+              "done": true
+            },
+            {
+              "text": "Breathing flow: same pattern, includes a manual breath-count input (numeric, with a simple built-in",
+              "done": true
+            },
+            {
+              "text": "Result screen: color-coded (RED/YELLOW/GREEN with WCAG-sufficient contrast, not color-alone —",
+              "done": true
+            },
+            {
+              "text": "\"Start over\" and \"change answer\" affordances — don't force a full restart for one misclick.",
+              "done": true
+            },
+            {
+              "text": "Basic responsive layout, mobile-first (assume a mid/low-end Android phone, narrow viewport, possibly",
+              "done": true
+            },
+            {
+              "text": "Accessibility criteria: labeled inputs, keyboard-navigable, tap targets >=44px, color paired with icon+text label (not color alone).",
+              "done": true
+            }
+          ]
+        },
+        {
+          "name": "Phase 4",
+          "total": 4,
+          "completed": 4,
+          "items": [
+            {
+              "text": "End-to-end test: at least one full path per tier (RED/YELLOW/GREEN) per module (diarrhoea, breathing)",
+              "done": true
+            },
+            {
+              "text": "Adversarial test set: try to find an input combination where a genuine danger sign gets classified",
+              "done": true
+            },
+            {
+              "text": "Manual accessibility pass: keyboard navigable, screen-reader labels on inputs, tap targets ≥44px.",
+              "done": true
+            },
+            {
+              "text": "Performance sanity check: initial load and time-to-first-question on a throttled connection profile.",
+              "done": true
+            }
+          ]
+        },
+        {
+          "name": "Phase 5",
+          "total": 3,
+          "completed": 3,
+          "items": [
+            {
+              "text": "Write `/docs/SESSION_SUMMARY.md`: what was built, what's tested, what's stubbed/incomplete, any",
+              "done": true
+            },
+            {
+              "text": "Update this TODO file's checkboxes to reflect true state — do not mark something done that isn't",
+              "done": true
+            },
+            {
+              "text": "List explicitly, in SESSION_SUMMARY.md, any place where you had to guess a medical number because",
+              "done": true
+            }
+          ]
+        }
+      ]
+    },
+    "postBuildPhases": {
+      "total": 11,
+      "completed": 0,
+      "phases": [
+        {
+          "name": "Phase A",
+          "total": 4,
+          "completed": 0,
+          "items": [
+            {
+              "text": "**Swahili clinical terminology review.** Find a Kenyan health professional (nurse, clinical officer,",
+              "done": false
+            },
+            {
+              "text": "**Medical accuracy spot-check by a clinician.** Separately from translation, have someone with",
+              "done": false
+            },
+            {
+              "text": "**Caregiver usability testing — small, informal, real.** 5–8 people is enough for a first pass, not",
+              "done": false
+            },
+            {
+              "text": "**Legal/liability review.** Before this is used by anyone outside a small pilot, have a conversation",
+              "done": false
+            }
+          ]
+        },
+        {
+          "name": "Phase B",
+          "total": 4,
+          "completed": 0,
+          "items": [
+            {
+              "text": "Add `manifest.json` (app name, icons, theme colour, `display: standalone`) so it can be \"installed\"",
+              "done": false
+            },
+            {
+              "text": "Add a Service Worker for true offline caching — cache the app shell, i18n files, and",
+              "done": false
+            },
+            {
+              "text": "Test the offline behavior explicitly: load once with data, then switch to airplane mode and confirm",
+              "done": false
+            },
+            {
+              "text": "Re-run the accessibility and mobile-viewport checks after PWA changes, since service worker bugs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "name": "Phase C",
+          "total": 3,
+          "completed": 0,
+          "items": [
+            {
+              "text": "Pick a narrow, real distribution channel for a first pilot — e.g. share the link with a CHW group,",
+              "done": false
+            },
+            {
+              "text": "Decide, in advance, what you're watching for during the pilot: Are people actually using it when a",
+              "done": false
+            },
+            {
+              "text": "Set an explicit pilot duration (e.g. 2–4 weeks) and a checkpoint to review before deciding to expand,",
+              "done": false
+            }
+          ]
+        },
+        {
+          "name": "Phase D",
+          "total": 0,
+          "completed": 0,
+          "items": []
+        },
+        {
+          "name": "What NOT to do in this phase",
+          "total": 0,
+          "completed": 0,
+          "items": []
+        }
+      ]
+    }
+  },
+  "clinicalReview": {
+    "totalTerms": 38,
+    "reviewedTerms": 0,
+    "isComplete": false,
+    "status": "PENDING_REVIEW"
+  },
+  "usabilityTesting": {
+    "targetSessions": 8,
+    "completedSessions": 0,
+    "status": "NOT_STARTED"
+  }
+}
