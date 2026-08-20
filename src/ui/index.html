@@ -29,7 +29,7 @@
         <div class="user-profile">
           <img src="./assets/avatar.jpg" alt="Caregiver profile" class="avatar-img">
           <div class="user-text-info">
-            <span class="greeting-text" id="ui_greeting">Welcome 👋</span>
+            <span class="greeting-text" id="ui_greeting">Welcome</span>
             <span class="user-name-title" id="ui_user_name">Wanjiru (Caregiver)</span>
           </div>
         </div>
@@ -53,27 +53,37 @@
       <!-- Row of 5 Vertical Metric Pill Cards -->
       <div class="metric-pills-row">
         <div class="vertical-metric-pill">
-          <div class="pill-icon-circle">🌱</div>
+          <div class="pill-icon-circle">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
           <div class="pill-value-text" id="pill_val_age">14m</div>
           <div class="pill-label-text">Age</div>
         </div>
         <div class="vertical-metric-pill">
-          <div class="pill-icon-circle">🩺</div>
+          <div class="pill-icon-circle">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
+          </div>
           <div class="pill-value-text" id="pill_val_cutoff">≥40</div>
           <div class="pill-label-text">Cutoff</div>
         </div>
         <div class="vertical-metric-pill">
-          <div class="pill-icon-circle">🔥</div>
+          <div class="pill-icon-circle">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
           <div class="pill-value-text" id="pill_val_zinc">20mg</div>
           <div class="pill-label-text">Zinc Dose</div>
         </div>
         <div class="vertical-metric-pill">
-          <div class="pill-icon-circle">🤍</div>
+          <div class="pill-icon-circle">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
           <div class="pill-value-text" id="pill_val_tier">Safe</div>
           <div class="pill-label-text">Status</div>
         </div>
         <div class="vertical-metric-pill">
-          <div class="pill-icon-circle">💊</div>
+          <div class="pill-icon-circle">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
           <div class="pill-value-text" id="pill_val_ors">100-200ml</div>
           <div class="pill-label-text">ORS Stool</div>
         </div>
@@ -105,7 +115,9 @@
           </svg>
 
           <div class="gauge-center-box">
-            <span class="crown-badge" id="gauge_crown_icon">👑</span>
+            <span class="crown-badge" id="gauge_crown_icon">
+              <svg style="width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
             <span class="gauge-large-number" id="gauge_main_number">87</span>
             <span class="gauge-unit-label" id="gauge_main_label">Readiness</span>
           </div>
@@ -118,11 +130,13 @@
 
         <!-- Symptom Quick-Launch Pills -->
         <div style="display: flex; gap: 0.5rem; width: 100%; margin-top: 1rem;">
-          <button id="btn_quick_diarrhoea" class="btn-chat-choice" style="flex: 1; background: rgba(255,255,255,0.08); border-radius: 999px;">
-            💧 Diarrhoea
+          <button id="btn_quick_diarrhoea" class="btn-chat-choice" style="flex: 1; background: rgba(255,255,255,0.08); border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span>Diarrhoea</span>
           </button>
-          <button id="btn_quick_breathing" class="btn-chat-choice" style="flex: 1; background: rgba(255,255,255,0.08); border-radius: 999px;">
-            🫁 Breathing
+          <button id="btn_quick_breathing" class="btn-chat-choice" style="flex: 1; background: rgba(255,255,255,0.08); border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
+            <span>Breathing</span>
           </button>
         </div>
       </div>
@@ -215,13 +229,18 @@
       <div class="modal-sheet-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
           <span style="font-size: 0.95rem; font-weight: 800; color: #fff;">Emergency & MOH IMCI Protocol</span>
-          <button id="btn_close_info_modal" class="header-btn-circle" style="width: 32px; height: 32px;">✕</button>
+          <button id="btn_close_info_modal" class="header-btn-circle" style="width: 32px; height: 32px;">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
         <p style="font-size: 0.75rem; color: var(--text-dim); line-height: 1.4;">
           LINDA operates 100% offline client-side using Kenya Ministry of Health Integrated Management of Childhood Illness (IMCI 2024) clinical thresholds.
         </p>
         <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 0.75rem; margin: 0.75rem 0; font-size: 0.75rem; color: #fff;">
-          <strong style="color: var(--accent-peach);">🚨 Emergency Referral Contacts (Kenya):</strong>
+          <strong style="color: var(--accent-peach); display: flex; align-items: center; gap: 0.35rem;">
+            <svg style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Emergency Referral Contacts (Kenya):</span>
+          </strong>
           <div style="margin-top: 0.35rem; display: flex; flex-direction: column; gap: 0.2rem;">
             <span>• National Emergency: <strong>999 / 112</strong></span>
             <span>• Kenya Red Cross Ambulance: <strong>1199</strong></span>

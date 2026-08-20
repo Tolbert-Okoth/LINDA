@@ -242,7 +242,7 @@ function updateHomeMetrics() {
     pillTier.textContent = 'Ready';
     gaugeNumber.textContent = '100';
     gaugeLabel.textContent = 'Readiness';
-    gaugeCrown.textContent = '🛡️';
+    gaugeCrown.innerHTML = '<svg style="width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
     gaugeActiveArc.style.strokeDashoffset = '0';
     heroTitle.textContent = getLanguage() === 'sw' ? 'Tathmini ya Afya' : 'Child Health Triage';
     heroDesc.textContent = getLanguage() === 'sw' 
@@ -527,7 +527,10 @@ function renderCurrentQuestionStep() {
         <input type="number" id="input_num_breaths" value="38" min="10" max="120" class="frosted-input" style="flex: 1; text-align: center; font-weight: 700;">
         <button class="btn-warm-action" id="btn_confirm_breaths" style="flex: 1;">Save Count</button>
       </div>
-      <button class="btn-chat-choice" id="btn_open_3d_timer" style="margin-top: 0.4rem; width: 100%;">🎙️ Open 60s 3D Breath Counter</button>
+      <button class="btn-chat-choice" id="btn_open_3d_timer" style="margin-top: 0.4rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+        <svg style="width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        <span>Open 60s Breath Counter</span>
+      </button>
     `;
     chatContainer.appendChild(card);
 
@@ -597,9 +600,18 @@ function renderResultBubble(res) {
   let desc = t(`result_${res.tier.toLowerCase()}_desc`);
   let action = t(`result_${res.tier.toLowerCase()}_action`);
 
+  let iconSvg = '';
+  if (res.tier === 'RED') {
+    iconSvg = '<svg style="width: 32px; height: 32px; stroke: #f09e9e; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  } else if (res.tier === 'YELLOW') {
+    iconSvg = '<svg style="width: 32px; height: 32px; stroke: #e6c58e; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+  } else {
+    iconSvg = '<svg style="width: 32px; height: 32px; stroke: #96d6b0; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
+  }
+
   card.innerHTML = `
-    <div style="font-size: 1.6rem; margin-bottom: 0.25rem;">
-      ${res.tier === 'RED' ? '🚨' : res.tier === 'YELLOW' ? '⚠️' : '🏠'}
+    <div style="margin-bottom: 0.25rem;">
+      ${iconSvg}
     </div>
     <div class="result-title-text">${title}</div>
     <div style="font-size: 0.82rem; color: var(--text-dim); margin-top: 0.25rem;">${desc}</div>
@@ -662,7 +674,7 @@ function updateSpotlightKPIs(result) {
     pillTier.textContent = 'Safe';
     gaugeNumber.textContent = '100';
     gaugeLabel.textContent = 'Safe / Home';
-    gaugeCrown.textContent = '🏠';
+    gaugeCrown.innerHTML = '<svg style="width: 20px; height: 20px; stroke: #96d6b0; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
     gaugeActiveArc.style.strokeDashoffset = '0';
     gaugeActiveArc.style.stroke = 'var(--triage-green)';
     heroTitle.textContent = getLanguage() === 'sw' ? 'Huduma ya Nyumbani' : 'Safe Home Care';
@@ -673,7 +685,7 @@ function updateSpotlightKPIs(result) {
     pillTier.textContent = 'Clinic';
     gaugeNumber.textContent = '50';
     gaugeLabel.textContent = 'Care Today';
-    gaugeCrown.textContent = '⚠️';
+    gaugeCrown.innerHTML = '<svg style="width: 20px; height: 20px; stroke: #e6c58e; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
     gaugeActiveArc.style.strokeDashoffset = '110';
     gaugeActiveArc.style.stroke = 'var(--triage-yellow)';
     heroTitle.textContent = getLanguage() === 'sw' ? 'Tafuta Matibabu Leo' : 'Seek Care Today';
@@ -684,7 +696,7 @@ function updateSpotlightKPIs(result) {
     pillTier.textContent = 'Emergency';
     gaugeNumber.textContent = '15';
     gaugeLabel.textContent = 'Hospital Now';
-    gaugeCrown.textContent = '🚨';
+    gaugeCrown.innerHTML = '<svg style="width: 20px; height: 20px; stroke: #f09e9e; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
     gaugeActiveArc.style.strokeDashoffset = '180';
     gaugeActiveArc.style.stroke = 'var(--triage-red)';
     heroTitle.textContent = getLanguage() === 'sw' ? 'Dharura Sasa' : 'Emergency Hospital Care';
