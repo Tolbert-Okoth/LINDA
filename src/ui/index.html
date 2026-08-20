@@ -2,116 +2,192 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>LINDA - Child Health Triage</title>
   <link rel="stylesheet" href="./app.css">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#14171f">
+  <meta name="theme-color" content="#201720">
 </head>
 <body>
   <div id="app" class="app-container">
+    <!-- App Header -->
     <header class="app-header">
-      <h1 id="ui_app_title">LINDA</h1>
-      <div class="lang-toggle">
-        <button id="btn_lang_en" class="lang-btn active" aria-label="Switch to English">EN</button>
-        <button id="btn_lang_sw" class="lang-btn" aria-label="Switch to Swahili">SW</button>
+      <div class="user-profile-group">
+        <div class="avatar-circle">LD</div>
+        <div class="header-meta-text">
+          <span class="welcome-label">Caregiver Portal</span>
+          <span class="app-title-name" id="ui_app_title">LINDA Triage</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn_lang_en" class="lang-pill-btn active" aria-label="Switch to English">EN</button>
+        <button id="btn_lang_sw" class="lang-pill-btn" aria-label="Switch to Swahili">SW</button>
       </div>
     </header>
 
+    <!-- Top Metric Chips Strip -->
+    <div class="metric-chips-strip">
+      <div class="metric-chip">
+        <div class="chip-icon">🌿</div>
+        <div class="chip-value" id="chip_val_age">--</div>
+        <div class="chip-label">Age (Mo)</div>
+      </div>
+      <div class="metric-chip">
+        <div class="chip-icon">🫁</div>
+        <div class="chip-value" id="chip_val_module">--</div>
+        <div class="chip-label">Condition</div>
+      </div>
+      <div class="metric-chip">
+        <div class="chip-icon">🛡️</div>
+        <div class="chip-value">IMCI</div>
+        <div class="chip-label">Protocol</div>
+      </div>
+      <div class="metric-chip">
+        <div class="chip-icon">⚡</div>
+        <div class="chip-value">100%</div>
+        <div class="chip-label">Offline</div>
+      </div>
+    </div>
+
+    <!-- Main Viewport -->
     <main id="main_content" class="main-content" aria-live="polite">
-      <!-- Screens will be injected here by app.js -->
+      <!-- Screens injected by app.js -->
     </main>
+
+    <!-- Floating Bottom Navigation Dock -->
+    <nav class="bottom-nav-dock">
+      <button id="dock_btn_home" class="dock-btn active" title="Home / Reset">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <button id="dock_btn_module" class="dock-btn" title="Symptom Module">
+        <svg viewBox="0 0 24 24"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
+      </button>
+      <button id="dock_btn_timer" class="dock-btn" title="Breath Counter">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </button>
+      <button id="dock_btn_info" class="dock-btn" title="Disclaimer & Info">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </button>
+    </nav>
   </div>
 
+  <!-- TEMPLATE 1: DISCLAIMER SCREEN -->
   <template id="tpl_disclaimer">
     <div class="screen">
-      <h2 id="ui_disclaimer_title"></h2>
-      <p id="ui_disclaimer_text" class="disclaimer-text"></p>
-      <button id="btn_accept_disclaimer" class="btn btn-primary" style="min-height: 44px; min-width: 44px;"></button>
+      <div class="spotlight-card">
+        <span class="spotlight-label">Clinical Notice</span>
+        <div class="radial-meter-container">
+          <svg viewBox="0 0 160 160" class="radial-svg">
+            <circle class="radial-bg" cx="80" cy="80" r="70"/>
+            <circle class="radial-progress" cx="80" cy="80" r="70" style="stroke-dashoffset: 140;"/>
+          </svg>
+          <div class="radial-center-content">
+            <span class="radial-badge-icon">🛡️</span>
+            <span class="radial-value-large">IMCI</span>
+            <span class="radial-subtext">Kenya MOH</span>
+          </div>
+        </div>
+
+        <h2 id="ui_disclaimer_title" class="spotlight-title"></h2>
+        <p id="ui_disclaimer_text" class="spotlight-desc"></p>
+      </div>
+
+      <button id="btn_accept_disclaimer" class="btn-warm-action"></button>
     </div>
   </template>
 
+  <!-- TEMPLATE 2: LANDING SCREEN -->
   <template id="tpl_landing">
     <div class="screen">
-      <div class="input-group">
-        <label for="input_age" id="ui_age_input_title" class="question-title"></label>
-        <input type="number" id="input_age" class="input-field" min="0" max="60" style="min-height: 44px;">
-        <span id="age_error" class="error-text" role="alert" style="display: none;"></span>
+      <div class="spotlight-card">
+        <span class="spotlight-label">Patient Intake</span>
+
+        <div class="frosted-input-group mt-2">
+          <label for="input_age" id="ui_age_input_title" class="input-label"></label>
+          <input type="number" id="input_age" class="frosted-input" min="0" max="60" placeholder="e.g., 14">
+          <div id="age_error" class="error-banner" role="alert" style="display: none; margin-top: 0.4rem;"></div>
+        </div>
+
+        <div style="width: 100%; margin-top: 1.25rem;">
+          <label id="ui_module_selection_title" class="input-label" style="display: block; margin-bottom: 0.5rem; text-align: left;"></label>
+          <div class="module-cards-grid">
+            <button id="btn_module_diarrhoea" class="module-card-btn" aria-pressed="false">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <span id="label_module_diarrhoea" style="font-size: 0.85rem; font-weight: 700;">Diarrhoea</span>
+            </button>
+
+            <button id="btn_module_breathing" class="module-card-btn" aria-pressed="false">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4.5 3v5a5.5 5.5 0 0 0 11 0V3"/><path d="M10 13.5v3.5a3 3 0 0 0 6 0v-2"/><circle cx="16" cy="13" r="2"/></svg>
+              <span id="label_module_breathing" style="font-size: 0.85rem; font-weight: 700;">Breathing / Cough</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <h3 id="ui_module_selection_title" class="section-title"></h3>
-      <div class="module-cards">
-        <button id="btn_module_diarrhoea" class="btn module-btn" aria-pressed="false" style="min-height: 44px;"></button>
-        <button id="btn_module_breathing" class="btn module-btn" aria-pressed="false" style="min-height: 44px;"></button>
-      </div>
-
-      <button id="btn_start_triage" class="btn btn-primary mt-4" style="min-height: 44px;"></button>
+      <button id="btn_start_triage" class="btn-warm-action"></button>
     </div>
   </template>
 
+  <!-- TEMPLATE 3: QUESTION SCREEN -->
   <template id="tpl_question">
-    <div class="screen question-screen">
-      <h2 id="ui_question_text" class="question-title"></h2>
-      
-      <!-- Yes/No options -->
-      <div id="options_yes_no" class="options-group">
-        <button class="btn option-btn" data-value="true" style="min-height: 44px;">Yes / Ndiyo</button>
-        <button class="btn option-btn" data-value="false" style="min-height: 44px;">No / Hapana</button>
-      </div>
+    <div class="screen">
+      <div class="question-bubble">
+        <span class="spotlight-label" id="ui_step_indicator">Clinical Evaluation</span>
+        <h2 id="ui_question_text" class="question-header"></h2>
 
-      <!-- Number input (e.g. duration) -->
-      <div id="options_number" class="options-group" style="display: none;">
-        <label for="input_number_ans" id="label_number_ans" class="sr-only">Number of days</label>
-        <input type="number" id="input_number_ans" class="input-field" min="0" style="min-height: 44px;" aria-label="Number of days">
-        <button id="btn_number_next" class="btn btn-primary mt-2" style="min-height: 44px;"></button>
-      </div>
-
-      <!-- Breathing counter -->
-      <div id="options_counter" class="options-group" style="display: none;">
-        <div class="timer-display" aria-live="polite">
-          <span id="timer_seconds">60</span>s
+        <!-- Yes/No options -->
+        <div id="options_yes_no" class="yes-no-grid">
+          <button class="btn-choice option-btn" data-value="true">Yes / Ndiyo</button>
+          <button class="btn-choice option-btn" data-value="false">No / Hapana</button>
         </div>
-        <button id="btn_start_timer" class="btn btn-secondary mt-2" style="min-height: 44px;"></button>
-        <label for="input_breath_count" id="label_breath_count" class="sr-only">Breath count in 60 seconds</label>
-        <input type="number" id="input_breath_count" class="input-field mt-2" placeholder="Count" min="0" style="min-height: 44px;" aria-label="Breath count in 60 seconds">
-        <button id="btn_counter_next" class="btn btn-primary mt-2" style="min-height: 44px;"></button>
+
+        <!-- Number input (Duration) -->
+        <div id="options_number" class="frosted-input-group" style="display: none;">
+          <input type="number" id="input_number_ans" class="frosted-input" min="0" placeholder="Number of days" aria-label="Number of days">
+          <button id="btn_number_next" class="btn-warm-action mt-2"></button>
+        </div>
+
+        <!-- Breathing Timer & Count -->
+        <div id="options_counter" class="timer-hero-box" style="display: none;">
+          <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">60s Breath Timer</span>
+          <div class="timer-seconds-display" id="timer_seconds">60</div>
+          <button id="btn_start_timer" class="btn-frosted-secondary"></button>
+
+          <div class="frosted-input-group mt-4" style="text-align: left;">
+            <label class="input-label" for="input_breath_count">Counted Breaths in 60s</label>
+            <input type="number" id="input_breath_count" class="frosted-input" placeholder="e.g. 42" min="0" aria-label="Breath count in 60 seconds">
+          </div>
+          <button id="btn_counter_next" class="btn-warm-action mt-2"></button>
+        </div>
       </div>
-      
-      <div class="actions-row mt-4">
-        <button id="btn_back" class="btn btn-text" style="min-height: 44px;"></button>
-      </div>
+
+      <button id="btn_back" class="btn-frosted-secondary"></button>
     </div>
   </template>
 
+  <!-- TEMPLATE 4: RESULT SCREEN -->
   <template id="tpl_result">
-    <div class="screen result-screen">
-      <div id="result_banner" class="result-banner">
-        <span id="result_icon" class="result-icon" aria-hidden="true"></span>
-        <h2 id="ui_result_title" class="result-title"></h2>
-      </div>
-      
-      <div class="result-content">
-        <p id="ui_result_desc" class="result-desc"></p>
-        <div id="result_action_box" class="action-box">
-          <p id="ui_result_action" class="result-action-text font-bold"></p>
-        </div>
-        
-        <div id="reasons_container" class="reasons-container mt-4">
-          <!-- Reasons injected here -->
-        </div>
-
-        <div id="dosing_container" class="dosing-container mt-4" style="display: none;">
-          <!-- Dosing injected here -->
+    <div class="screen">
+      <div id="result_banner" class="result-status-card">
+        <div class="result-badge-icon" id="result_icon"></div>
+        <h2 id="ui_result_title" class="result-title-text"></h2>
+        <div id="result_action_box" class="result-action-pill">
+          <span id="ui_result_action"></span>
         </div>
       </div>
 
-      <div class="actions-row mt-4">
-        <button id="btn_restart" class="btn btn-outline" style="min-height: 44px;"></button>
+      <div class="info-subcard">
+        <p id="ui_result_desc"></p>
+        <div id="reasons_container" style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-dim);"></div>
       </div>
+
+      <div id="dosing_container" style="display: none;"></div>
+
+      <button id="btn_restart" class="btn-warm-action"></button>
     </div>
   </template>
 
-  <!-- We use module type so we can import JS files -->
   <script type="module" src="./app.js"></script>
 </body>
 </html>
