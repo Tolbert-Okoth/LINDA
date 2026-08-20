@@ -2,7 +2,7 @@
   "metadata": {
     "appName": "LINDA",
     "version": "1.0-tested",
-    "lastRefreshed": "2026-08-20T06:53:28.009Z",
+    "lastRefreshed": "2026-08-20T07:07:53.203Z",
     "governanceFile": "AGENTS.md",
     "safetyInvariantRule": "Rule 2: RED Cannot Be Overridden",
     "offlineFirstRule": "Rule 5: Client-Side Only / Zero Remote Telemetry"
@@ -275,7 +275,7 @@
     },
     "postBuildPhases": {
       "total": 11,
-      "completed": 0,
+      "completed": 4,
       "phases": [
         {
           "name": "Phase A",
@@ -303,23 +303,23 @@
         {
           "name": "Phase B",
           "total": 4,
-          "completed": 0,
+          "completed": 4,
           "items": [
             {
               "text": "Add `manifest.json` (app name, icons, theme colour, `display: standalone`) so it can be \"installed\"",
-              "done": false
+              "done": true
             },
             {
               "text": "Add a Service Worker for true offline caching — cache the app shell, i18n files, and",
-              "done": false
+              "done": true
             },
             {
               "text": "Test the offline behavior explicitly: load once with data, then switch to airplane mode and confirm",
-              "done": false
+              "done": true
             },
             {
               "text": "Re-run the accessibility and mobile-viewport checks after PWA changes, since service worker bugs",
-              "done": false
+              "done": true
             }
           ]
         },

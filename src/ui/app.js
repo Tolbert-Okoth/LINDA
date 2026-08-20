@@ -33,6 +33,13 @@ function init() {
   btnLangEn.addEventListener('click', () => switchLanguage('en'));
   btnLangSw.addEventListener('click', () => switchLanguage('sw'));
   
+  // Register offline Service Worker if supported
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.warn('Service worker registration ignored:', err.message);
+    });
+  }
+  
   // Check disclaimer local storage
   const disclaimerAccepted = localStorage.getItem('linda_disclaimer_accepted');
   if (disclaimerAccepted) {

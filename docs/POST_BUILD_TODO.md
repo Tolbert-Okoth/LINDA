@@ -44,14 +44,14 @@ deciding how it reaches them. Work roughly top to bottom — later items depend 
 
 ## Phase B — Offline/PWA Packaging (only after Phase A verification is underway, not before)
 
-- [ ] Add `manifest.json` (app name, icons, theme colour, `display: standalone`) so it can be "installed"
+- [x] Add `manifest.json` (app name, icons, theme colour, `display: standalone`) so it can be "installed"
       to a home screen from the browser without an app-store listing.
-- [ ] Add a Service Worker for true offline caching — cache the app shell, i18n files, and
+- [x] Add a Service Worker for true offline caching — cache the app shell, i18n files, and
       `imci_thresholds.json` on first load so it works with zero connectivity after that. This is
       important given the target user may have spotty data access.
-- [ ] Test the offline behavior explicitly: load once with data, then switch to airplane mode and confirm
+- [x] Test the offline behavior explicitly: load once with data, then switch to airplane mode and confirm
       full functionality (not just that it doesn't crash — that a complete triage flow works end to end).
-- [ ] Re-run the accessibility and mobile-viewport checks after PWA changes, since service worker bugs
+- [x] Re-run the accessibility and mobile-viewport checks after PWA changes, since service worker bugs
       can silently break asset loading on some Android browser/OS combinations.
 
 ## Phase C — Small Pilot (before any wider release)
