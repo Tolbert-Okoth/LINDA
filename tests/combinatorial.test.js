@@ -75,6 +75,85 @@ test('Combinatorial - Full enumeration of all 512 symptom permutations x 3 age b
 });
 
 // -------------------------------------------------------------
+// 1b. 3-State Categorical Clinical Encounter Enumeration (648 clinical encounters)
+// General Condition (3) x Drink Test (3) x Skin Pinch (3) x Sunken Eyes (2) x Blood (2) x Duration (2) x Age Bands (3)
+// -------------------------------------------------------------
+test('Combinatorial - 3-State Categorical Clinical Encounter Enumeration (648 combinations)', () => {
+  const generalConditions = ['normal', 'restless_irritable', 'lethargic_unconscious'];
+  const drinkTests = ['normal', 'thirsty_eager', 'poor_unable'];
+  const skinPinchTests = ['immediate', 'slow', 'very_slow'];
+  const sunkenEyeStates = [false, true];
+  const bloodStates = [false, true];
+  const durations = [2, 14];
+  const ageBands = ['young_infant', 'infant', 'child'];
+
+  let count = 0;
+
+  for (const ageBand of ageBands) {
+    for (const duration_days of durations) {
+      for (const blood_in_stool of bloodStates) {
+        for (const sunken_eyes of sunkenEyeStates) {
+          for (const condition of generalConditions) {
+            for (const drink of drinkTests) {
+              for (const pinch of skinPinchTests) {
+                count++;
+
+                const answers = {
+                  duration_days,
+                  blood_in_stool,
+                  sunken_eyes,
+                  lethargic_or_unconscious: condition === 'lethargic_unconscious',
+                  restless_or_irritable: condition === 'restless_irritable',
+                  drinks_poorly_or_unable: drink === 'poor_unable',
+                  drinks_eagerly_thirsty: drink === 'thirsty_eager',
+                  skin_pinch_very_slow: pinch === 'very_slow',
+                  skin_pinch_slow: pinch === 'slow'
+                };
+
+                // IMCI Expected Result Calculation
+                const severeSignsCount = [
+                  answers.lethargic_or_unconscious,
+                  answers.sunken_eyes,
+                  answers.drinks_poorly_or_unable,
+                  answers.skin_pinch_very_slow
+                ].filter(Boolean).length;
+
+                const someSignsCount = [
+                  answers.restless_or_irritable,
+                  answers.sunken_eyes,
+                  answers.drinks_eagerly_thirsty,
+                  answers.skin_pinch_slow
+                ].filter(Boolean).length;
+
+                let expectedTier;
+                if (severeSignsCount >= 2) {
+                  expectedTier = 'RED';
+                } else if (someSignsCount >= 2) {
+                  expectedTier = 'YELLOW';
+                } else if (duration_days >= 14 || blood_in_stool) {
+                  expectedTier = 'YELLOW';
+                } else {
+                  expectedTier = 'GREEN';
+                }
+
+                const actual = classifyDiarrhoea(ageBand, answers);
+                assert.equal(
+                  actual.tier,
+                  expectedTier,
+                  `Mismatch at 3-state clinical permutation ${count}: condition=${condition}, drink=${drink}, pinch=${pinch}, sunken=${sunken_eyes}, blood=${blood_in_stool}, duration=${duration_days}`
+                );
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  assert.equal(count, 648, 'Must evaluate exactly 648 mutually-exclusive 3-state clinical encounters');
+});
+
+// -------------------------------------------------------------
 // 2. Exhaustive Combinatorial Test for classifyBreathing (60 combinations)
 // -------------------------------------------------------------
 test('Combinatorial - Full enumeration of all 60 parameter permutations for classifyBreathing', () => {
