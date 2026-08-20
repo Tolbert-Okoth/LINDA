@@ -84,7 +84,7 @@ function init() {
 
   // Home Age Steppers
   document.getElementById('btn_age_minus').addEventListener('click', () => {
-    if (session.ageInMonths > 1) {
+    if (session.ageInMonths > 0) {
       session.ageInMonths--;
       updateHomeMetrics();
       renderChatMessages();
