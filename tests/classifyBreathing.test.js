@@ -62,3 +62,14 @@ test('classifyBreathing - Child (12–59 months) cutoffs and rules', () => {
   const resStridor = classifyBreathing('child', 30, { stridor_calm: true });
   assert.equal(resStridor.tier, 'RED');
 });
+
+test('classifyBreathing - Chest indrawing 2–59 months stays RED (DECISIONS §8)', () => {
+  // Deliberate deviation from WHO 2014: no clinician exam or pulse oximetry in a caregiver tool,
+  // so chest indrawing is escalated rather than treated as non-severe pneumonia.
+  for (const band of ['infant', 'child']) {
+    for (const rate of [20, 39, 40, 41, 49, 50, 51]) {
+      const res = classifyBreathing(band, rate, { chest_indrawing: true });
+      assert.equal(res.tier, 'RED', `${band} at ${rate} bpm with chest indrawing must be RED`);
+    }
+  }
+});

@@ -1,12 +1,12 @@
 # LINDA — Under-5 Child Health Triage Engine & Caregiver Advisor
 
-[![Test Suite](https://img.shields.io/badge/Tests-58%2F58%20Passing-brightgreen)](tests/)
+[![Test Suite](https://img.shields.io/badge/Tests-59%2F59%20Passing-brightgreen)](tests/)
 [![Mutation Catch Rate](https://img.shields.io/badge/Mutation%20Catch%20Rate-100%25-success)](docs/MUTATION_TESTING_LOG.md)
-[![Safety Protocol](https://img.shields.io/badge/Protocol-WHO--IMCI%20Kenya%20MOH-blue)](02_DATA_SOURCES.md)
+[![Safety Protocol](https://img.shields.io/badge/Protocol-WHO--IMCI-blue)](02_DATA_SOURCES.md)
 [![Architecture](https://img.shields.io/badge/Architecture-100%25%20Offline%20Client--Side-orange)](AGENTS.md)
 [![PWA](https://img.shields.io/badge/PWA-Installable-purple)](src/ui/manifest.json)
 
-**LINDA** is an offline-first, safety-critical pediatric triage engine and caregiver mobile web application based on the **WHO Integrated Management of Childhood Illness (IMCI)** guidelines and Kenya Ministry of Health protocols.
+**LINDA** is an offline-first, safety-critical pediatric triage engine and caregiver mobile web application based on the **WHO Integrated Management of Childhood Illness (IMCI)** guidelines, the framework Kenya's Ministry of Health uses to train community health workers. ORS and zinc dosing is cross-checked against a Kenya protocol aligned to the Kenya National Formulary for Primary Care.
 
 It classifies clinical urgency into three distinct, non-overridable tiers:
 - **RED (DHARURA SASA / EMERGENCY CARE NOW)**: Immediate hospital transport referral.
@@ -42,9 +42,15 @@ An operations dashboard for clinicians and program coordinators:
 
 ---
 
+## Known Deviation from WHO IMCI (2014 revision)
+
+WHO's 2014 pneumonia revision treats **chest indrawing in children aged 2–59 months**, with no general danger sign, as non-severe pneumonia managed with oral amoxicillin. LINDA deliberately keeps it **RED**: caregivers can't do a clinician's exam or measure oxygen saturation, and evidence from Malawi shows the 2014 rule without pulse oximetry misses high-risk children. This follows the repo's rule to round toward urgency, is guarded by a test, and is documented with sources in [`docs/DECISIONS.md`](docs/DECISIONS.md) §8 and [`02_DATA_SOURCES.md`](02_DATA_SOURCES.md) §Breathing. It will be revisited only with clinician sign-off for a Kenya deployment.
+
+---
+
 ## Testing & Verification Suite
 
-The repository contains an exhaustive test suite of **58 tests across 13 suites**:
+The repository contains an exhaustive test suite of **59 tests across 13 suites**:
 
 ```bash
 # Run all tests
