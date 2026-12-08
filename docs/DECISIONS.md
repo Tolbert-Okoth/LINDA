@@ -30,3 +30,10 @@ This document logs architectural and technical choices, and edge-case resolution
 ## 7. Swahili Terminology & IMCI Return Precautions
 - **Decision**: Updated Swahili GREEN-tier title from `"DIBITI NYUMBANI"` to `"HUDUMA YA NYUMBANI"` (Home Care). Added explicit, structured "Return Immediately If" danger sign precaution list to all GREEN-tier result screens per standard IMCI protocol.
 - **Rationale**: "Dibiti" was an invalid translation for home management. Surfacing explicit return danger signs prevents parents from assuming a GREEN result permanently rules out downstream clinical deterioration.
+
+## 8. Chest Indrawing in Children 2–59 Months Stays RED (deliberate deviation from WHO 2014)
+- **Context**: The 2014 WHO pneumonia revision merged fast-breathing and chest-indrawing pneumonia into one non-severe "pneumonia" class, treated as an outpatient with oral amoxicillin. Older IMCI chart booklets, which this repo's thresholds were first cross-checked against, still list chest indrawing as severe.
+- **Decision**: Keep chest indrawing (2–59 months) at RED. No logic change.
+- **Rationale**: LINDA is used by caregivers, not clinicians, and has no pulse oximetry. Published evidence (Malawi) shows the 2014 rule without pulse oximetry misses high-risk children. `02_DATA_SOURCES.md` and `AGENTS.md` both require rounding toward urgency at a decision boundary. Over-referral here costs a clinic visit; under-referral could cost a child.
+- **Revisit when**: a clinician reviewing a Kenya deployment signs off on moving it to YELLOW ("seek care today"), or the app gains a pulse-oximetry input.
+- **Guarded by**: `tests/classifyBreathing.test.js`, "Chest indrawing 2–59 months stays RED (DECISIONS §8)".

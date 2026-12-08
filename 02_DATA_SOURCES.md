@@ -81,6 +81,16 @@ Classification:
   05_SAFETY_GUARDRAILS.md for exact wording constraints (never suggest antibiotics; pneumonia-tier results
   never resolve to a home antibiotic recommendation).
 
+**Deliberate deviation: chest indrawing in children 2–59 months (see `docs/DECISIONS.md` §8).**
+The 2014 WHO revision reclassified chest indrawing without general danger signs as non-severe
+"pneumonia", managed as an outpatient with oral amoxicillin, instead of "severe pneumonia"
+(WHO, *Revised WHO classification and treatment of childhood pneumonia at health facilities*, 2014:
+https://www.who.int/publications-detail-redirect/9789241507813). LINDA keeps it RED on purpose: it is a
+caregiver tool with no clinician exam and no pulse oximetry, and a Malawi study found that applying the
+2014 rule without pulse oximetry misses high-risk children (https://pmc.ncbi.nlm.nih.gov/articles/PMC10651692).
+In line with this file's rule to round toward urgency, RED stands until a clinician reviewing the Kenya
+rollout signs off on a change.
+
 Breath-count UX requirement: the child must be calm/not crying when counted, and counted for a full minute.
 Build this constraint into the UI copy for the breath-counter screen (see 01_TODO.md Phase 3).
 
